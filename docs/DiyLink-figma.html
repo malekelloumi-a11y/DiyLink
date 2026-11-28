@@ -1,0 +1,1498 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiyLink – Maquettes (depuis Figma)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#515739; --olive2:#4b5232; --olive-deep:#3e4528; --olive-line:#6b7152; --olive-soft:#626848;
+  --pale:#dce4b8; --pale2:#dce3b4; --pale-text:#eef0da; --pale-muted:#c9d09e;
+  --orange:#df6630; --orange-btn:#e4602a; --orange-deep:#c65521; --orange-text:#b4501f; --orange-bg:#fbe8df; --peach:#fcdccb; --peach-text:#c2501f;
+  --green-bg:#d7e6c2; --green-text:#3c6b25; --red-bg:#fbdad3; --red-text:#c0392b;
+  --ink:#2b2e1f; --ink2:#1f2a1c; --ink3:#23261a; --muted:#8c8f80; --muted2:#6b6f62; --muted3:#6f7263; --ph:#a0a394;
+  --line:#dbdbdb; --line2:#e6e4d8; --line3:#ececea; --chip:#ececea; --chip-text:#5c5f50; --sand:#f4f2e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#d9dbcf;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ar{font-family:'Noto Sans Arabic',sans-serif}
+
+/* Navigation du document */
+.toc{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:12px 28px;background:var(--olive)}
+.toc strong{color:#fff;margin-right:8px}
+.toc a{color:var(--pale);font-size:13px;font-weight:600}.toc a:hover{color:#fff}
+.screen{padding:40px 28px 8px;scroll-margin-top:52px}
+.screen>h2{margin:0 0 14px;font:800 18px Inter,sans-serif;color:var(--ink2)}
+.frame{width:1440px;max-width:100%;min-height:1024px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(31,34,20,.18);display:flex}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.4px;color:#fff;line-height:1}
+.logo .k{color:var(--orange)}
+
+/* ---------- Style A : authentification, accueil, rendez-vous ---------- */
+.sideA{width:280px;flex:none;background:var(--olive);padding:28px 20px;display:flex;flex-direction:column}
+.sideA .welcome{color:var(--pale);font-size:12px;font-weight:500;margin:10px 8px 0}
+.sideA hr{border:0;height:1px;background:var(--olive-line);margin:32px 0}
+.sideA nav{display:flex;flex-direction:column;gap:6px}
+.navA{display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border-radius:10px;color:var(--pale);font-size:15px;font-weight:500}
+.navA svg{width:22px;height:22px}
+.navA.on{background:var(--pale);color:var(--olive);font-weight:700}
+.navA.on::after{content:"";margin-left:auto;width:8px;height:8px;border-radius:4px;background:var(--orange)}
+.mainA{flex:1;min-width:0;background:#f2f2f0;display:flex;flex-direction:column}
+.topA{height:72px;background:#fff;border-bottom:.8px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.langA{display:flex;align-items:center;gap:4px;height:44px;padding:0 4px 0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted)}
+.langA svg{width:18px;height:18px}
+.langA button{border:0;background:none;height:34px;padding:0 14px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted)}
+.langA button.on{background:var(--olive);color:#fff}
+.langA .ar{font-size:14px}
+.btnA{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 18px;border-radius:10px;border:0;font-size:14px;font-weight:700}
+.btnA svg{width:18px;height:18px}
+.contentA{padding:32px 56px 40px;display:flex;flex-direction:column;gap:28px}
+.pill{display:inline-flex;align-self:flex-start;background:var(--pale);color:var(--olive);font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.h2A{margin:0;font-size:20px;font-weight:800;color:var(--olive)}
+.rowHead{display:flex;justify-content:space-between;align-items:center}
+.seeAll{color:var(--orange);font-size:13px;font-weight:700}
+.cardA{background:#fff;border:1px solid var(--line);border-radius:14px}
+.chip{display:inline-flex;align-items:center;height:25px;padding:0 9px;border-radius:6px;background:var(--chip);color:var(--chip-text);font-size:12px;font-weight:600}
+.chip.o{background:var(--orange-bg);color:var(--orange)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+
+/* Authentification */
+.authL{width:720px;flex:none;background:var(--olive);padding:42px 56px 50px;display:flex;flex-direction:column;font-family:'Plus Jakarta Sans',sans-serif}
+.authL h1{margin:68px 0 0;color:#fff;font-size:48px;line-height:50px;font-weight:800;letter-spacing:-1.6px}
+.authL p.lead{margin:22px 0 0;color:var(--pale);font-size:17px;line-height:27px;max-width:470px}
+.feat{display:flex;gap:15px;align-items:flex-start;margin-top:18px}
+.feat:first-of-type{margin-top:30px}
+.feat .ic{width:46px;height:46px;border-radius:10px;background:var(--olive-soft);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.feat strong{display:block;color:#fff;font-size:17px;line-height:22px;letter-spacing:-.2px}
+.feat span{display:block;color:var(--pale);font-size:14.5px;line-height:20px;margin-top:2px}
+.authR{flex:1;background:#f5f5ef;padding:40px 32px;display:flex;flex-direction:column;align-items:center;font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink3)}
+.langAuth{align-self:flex-end;display:flex;gap:6px;align-items:center;padding:4px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.langAuth button{border:0;background:none;height:34px;padding:0 12px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--ink3)}
+.langAuth button.on{background:var(--olive);color:#fff;font-weight:700}
+.authCard{width:460px;margin-top:22px;background:#fff;border:1px solid #ecece6;border-radius:22px;padding:32px;box-shadow:0 2px 2px rgba(35,38,26,.03),0 18px 20px rgba(35,38,26,.06)}
+.authCard h2{margin:0;font-size:25px;line-height:30px;font-weight:800;letter-spacing:-.6px}
+.authCard .sub{margin:4px 0 0;color:var(--muted3);font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#ecece3;border-radius:12px;padding:4px;margin-top:20px}
+.seg button{border:0;background:none;height:44px;border-radius:9px;font-size:14.5px;font-weight:600;color:var(--muted3)}
+.seg button.on{background:#fff;color:var(--ink3);box-shadow:0 1px 1.5px rgba(35,38,26,.08)}
+.lbl{display:block;font-size:13.5px;font-weight:500;margin:24px 0 8px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role{display:flex;align-items:center;gap:12px;height:66px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14.5px;font-weight:600;line-height:18px;text-align:left;color:var(--ink3)}
+.role.on{border-color:var(--olive)}
+.fieldA{width:100%;height:48px;border:1px solid var(--line);border-radius:11px;padding:0 15px;font-size:14.5px;background:#fff}
+.fieldA::placeholder{color:#8e9182}
+.pwdRow{display:flex;justify-content:space-between;align-items:baseline}
+.pwdRow a{color:var(--orange-text);font-size:13.5px;font-weight:600;margin:24px 0 8px}
+.cta{width:100%;height:52px;margin-top:20px;border:0;border-radius:11px;background:var(--orange-deep);color:#fff;font-size:16px;font-weight:700}
+.privacy{width:460px;margin-top:26px;background:var(--pale);border-radius:14px;padding:13px 20px;display:flex;gap:12px;color:#3e4329;font-size:13px;line-height:19px}
+.privacy svg{width:18px;height:18px;margin-top:1px}
+.hidden{display:none!important}
+
+/* Accueil */
+.hero{background:var(--olive);border-radius:18px;padding:28px 28px 28px 40px;display:flex;gap:24px;align-items:center;justify-content:space-between;overflow:hidden}
+.hero .txt{padding:8px 0}
+.hero h1{margin:20px 0 0;color:#fff;font-size:34px;line-height:40px;font-weight:800}
+.hero p{margin:12px 0 0;color:var(--pale);font-size:15px;line-height:22px}
+.hero .actions{display:flex;gap:16px;margin-top:22px}
+.map{width:440px;height:262px;flex:none;border:2px solid #fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18);background:#eef0f2}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:.8px solid var(--line);border-bottom:.8px solid var(--line);padding:18px 0}
+.stat{display:flex;align-items:center;gap:14px;padding-left:24px;border-left:.8px solid var(--line)}
+.stat:first-child{border:0;padding-left:4px}
+.stat b{font-size:32px;line-height:36px;font-weight:800;color:var(--olive)}
+.stat span{display:block;font-size:14px;color:var(--ink)}
+.stat small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.lab{padding:20px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.lab .top{display:flex;gap:12px;align-items:flex-start}
+.mono{width:44px;height:44px;flex:none;border-radius:12px;background:var(--pale);color:var(--olive);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.lab strong{display:block;font-size:15px;color:var(--ink)}
+.lab .addr{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:15px}
+.lab .tags{display:flex;gap:6px;flex-wrap:wrap}
+.lab .hours{display:flex;align-items:center;gap:6px;border-top:.8px solid var(--line3);padding-top:12px;margin-top:auto;font-size:12px;color:var(--muted)}
+.lab .hours svg{width:14px;height:14px}
+.step{display:flex;gap:14px;padding:20px}
+.num{width:36px;height:36px;flex:none;border-radius:18px;background:var(--pale);color:var(--olive);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.step strong{display:block;font-size:15px;color:var(--ink);margin-top:2px}
+.step div span{display:block;font-size:13px;line-height:19px;color:var(--muted);margin-top:6px}
+.an{padding:18px;display:flex;flex-direction:column;gap:10px}
+.an .head{display:flex;justify-content:space-between;align-items:center}
+.an .ico{width:52px;height:36px;border-radius:10px;background:#f5f7ec;display:flex;align-items:center;justify-content:center;color:var(--olive)}
+.an .ico svg{width:20px;height:20px}
+.an .meta{font-size:12px;color:var(--muted)}
+.an strong{font-size:15px;color:var(--ink)}
+.an .desc{font-size:12px;color:var(--muted);margin-top:-4px}
+.ad{background:var(--pale);border-radius:18px;padding:32px 40px;display:grid;grid-template-columns:200px 1fr 230px;gap:40px;align-items:center}
+.adImg{height:170px;border:1px dashed var(--olive);border-radius:14px;background:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--olive)}
+.adImg svg{width:40px;height:40px;stroke-width:1.6}
+.adImg b{font-size:14px}.adImg small{font-size:11px;color:#7a8060}
+.adTag{display:inline-flex;background:var(--olive);color:#fff;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.ad h3{margin:12px 0 0;color:var(--olive);font-size:26px;line-height:32px;font-weight:800}
+.ad p{margin:8px 0 0;color:#4c513a;font-size:14px;line-height:21px}
+.adPts{display:flex;gap:24px;margin-top:12px;color:var(--olive);font-size:13px;font-weight:600}
+.adPts span{display:flex;gap:4px;align-items:flex-start}.adPts svg{width:16px;height:16px;color:var(--orange)}
+.offer{display:flex;flex-direction:column;gap:10px;text-align:center}
+.offer .pct{height:58px;border:1px dashed var(--olive);border-radius:12px;background:#fff;color:var(--orange);font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.offer small{font-size:11px;line-height:15px;color:#7a8060}
+
+/* Rendez-vous */
+.rdvHead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.rdvHead h1{margin:12px 0 0;color:var(--olive);font-size:28px;line-height:34px;font-weight:800}
+.rdvHead p{margin:10px 0 0;color:var(--muted);font-size:15px}
+.rdvGrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:stretch;flex:1}
+.cardHead{display:flex;justify-content:space-between;align-items:center}
+.cardHead h3{margin:0;color:var(--olive);font-size:16px;font-weight:800}
+.cardHead span{font-size:13px;color:var(--muted)}
+.labsCard{padding:20px 22px 22px}
+.labOpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.labOpt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:108px}
+.labOpt.on{background:#f5f7ec;border-color:var(--olive)}
+.labOpt.full{cursor:not-allowed}
+.radio{width:18px;height:18px;flex:none;border-radius:9px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.labOpt.on .radio{border-color:var(--olive)}
+.labOpt.on .radio::after{content:"";width:10px;height:10px;border-radius:5px;background:var(--olive)}
+.labOpt strong{display:block;font-size:14px;color:var(--ink)}
+.labOpt small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:15px}
+.badge{display:inline-flex;margin-top:8px;padding:3px 7px;border-radius:5px;background:var(--pale);color:var(--muted);font-size:12px;font-weight:700}
+.badge.o{background:var(--orange-bg);color:var(--orange)}
+.dtCard{padding:20px 22px 22px}
+.days{display:flex;gap:8px;align-items:center;margin-top:16px}
+.arrow{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.arrow svg{width:16px;height:16px}
+.day{flex:1;height:62px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.day small{font-size:11px;font-weight:600;text-transform:uppercase;color:var(--muted)}
+.day b{font-size:17px;font-weight:800;color:var(--ink)}
+.day.on{background:var(--olive);border-color:var(--olive)}.day.on small{color:var(--pale)}.day.on b{color:#fff}
+.warn{display:flex;gap:10px;align-items:center;margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--orange-bg);color:#a84517;font-size:13px;font-weight:500}
+.warn svg{width:18px;height:18px;color:var(--orange)}
+.slotLbl{margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.slots{display:grid;grid-template-columns:repeat(6,82px);gap:8px}
+.slot{height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--olive);font-size:14px;font-weight:600}
+.slot.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.slot:disabled{opacity:.45;cursor:not-allowed}
+.rdvBtns{display:flex;justify-content:space-between}
+.btnBack{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--olive);font-size:14px;font-weight:600}
+.btnBack svg,.btnNext svg{width:16px;height:16px}
+.btnNext{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--olive);color:#fff;font-size:14px;font-weight:700}
+.summary{background:var(--olive);border-radius:16px;padding:24px;color:#fff;display:flex;flex-direction:column}
+.summary .h{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--olive-line)}
+.summary .h b{font-size:17px;font-weight:800}
+.summary .h span{background:var(--orange);font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px}
+.recap{margin-top:16px;border:1px solid var(--pale);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.recap b{display:block;font-size:12px}.recap span{display:block;font-size:14px;color:var(--pale);margin-top:3px}
+.recap .full{grid-column:1/-1}
+.before{margin-top:20px;font-size:14px;font-weight:700}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13px;line-height:19px}
+.chk i{width:18px;height:18px;border-radius:9px;background:var(--orange);display:flex;align-items:center;justify-content:center;flex:none}
+.chk i svg{width:10px;height:10px;stroke:#fff;stroke-width:3}
+.chk i.off{background:none;border:1px solid var(--orange)}
+.sumFields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;padding-top:20px;border-top:1px solid var(--olive-line)}
+.sumFields b{display:block;font-size:12px;margin-bottom:6px}
+.sumFields span{display:block;border:1px solid var(--pale);border-radius:8px;padding:7px 10px;font-size:13px}
+.sumBtns{display:flex;gap:8px;margin-top:auto;padding-top:24px}
+.sumBtns button{height:42px;border-radius:999px;font-size:14px;font-weight:700}
+.sumBtns .go{flex:1;border:0;background:var(--pale);color:var(--olive)}
+.sumBtns .no{width:95px;background:none;border:1px solid var(--pale);color:#fff;font-weight:600}
+
+/* ---------- Style B : notes, profil, réclamations, résultats ---------- */
+.sideB{width:240px;flex:none;background:var(--olive2);padding:24px;display:flex;flex-direction:column;gap:8px}
+.sideB .logo{margin-bottom:28px}
+.navB{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:var(--pale-text);font-size:15px;font-weight:500}
+.navB.on{background:#fff;color:var(--olive2);font-weight:600}
+.labBox{margin-top:auto;background:var(--olive-deep);border-radius:12px;padding:14px}
+.labBox small{display:block;color:var(--pale-muted);font-size:12px}
+.labBox b{display:block;color:#fff;font-size:14px;font-weight:600;margin-top:2px}
+.mainB{flex:1;min-width:0;background:#f6f5ef;padding:10px 28px 28px;display:flex;flex-direction:column;gap:24px;color:var(--ink2)}
+.topB{height:64px;background:#fff;border-bottom:1px solid var(--line);border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.topB .l,.topB .r{display:flex;align-items:center;gap:16px}
+.topB .r{gap:10px}
+.langB{display:flex;gap:4px;align-items:center;height:34px;padding:4px;background:#f3f5ee;border:1px solid var(--line);border-radius:12px}
+.langB button{border:0;background:none;height:24px;padding:0 10px;border-radius:8px;font-size:12px;color:#4b5563}
+.langB button.on{background:var(--olive);color:#fff;font-weight:500}
+.status{display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;border:1px solid #a7f3d0;background:#ecfdf5;border-radius:999px;color:#065f46;font-size:12px;font-weight:500}
+.status i{width:8px;height:8px;border-radius:50%;background:#10b981}
+.frEn{display:flex;padding:3px;border:1px solid var(--line2);border-radius:10px;background:#fff}
+.frEn button{border:0;background:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted2)}
+.frEn button.on{background:var(--olive2);color:#fff}
+.bell{width:42px;height:42px;border:1px solid var(--line2);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}
+.user{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--line2);border-radius:12px;background:#fff;font-size:14px;font-weight:500}
+.av{width:32px;height:32px;border-radius:16px;background:var(--olive2);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.pageH h1{margin:0;font-size:28px;font-weight:700}
+.pageH p{margin:4px 0 0;color:var(--muted2);font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:24px}
+.colR{display:flex;flex-direction:column;gap:16px}
+.cardB{background:#fff;border:1px solid var(--line2);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.cardB h2{margin:0;font-size:17px;font-weight:600}
+.person{display:flex;align-items:center;gap:12px}
+.person .ini{width:40px;height:40px;border-radius:20px;background:var(--peach);color:var(--peach-text);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.person .ini.lg{width:56px;height:56px;border-radius:28px;font-size:20px}
+.person .ini.ol{background:var(--olive2);color:#fff}
+.person b{display:block;font-size:15px;font-weight:600}
+.person small{display:block;font-size:13px;line-height:19.5px;color:var(--muted2)}
+.person .grow{flex:1}
+.tag{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.tag.g{background:var(--green-bg);color:var(--green-text)}
+.tag.p{background:var(--peach);color:var(--peach-text)}
+.tag.r{background:var(--red-bg);color:var(--red-text)}
+.noteTxt{margin:0;font-size:14px;line-height:22.4px}
+.filters{display:flex;gap:8px}
+.filters button{padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-size:13px;font-weight:500;color:var(--ink2)}
+.filters button.on{background:var(--olive2);border-color:var(--olive2);color:#fff}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:13px;font-weight:500;color:var(--muted2)}
+.fld input,.fld textarea,.fld select{width:100%;min-height:44px;border:1px solid var(--line2);border-radius:10px;background:#fff;padding:12px 14px;font-size:14px;color:var(--ink2)}
+.fld textarea{resize:vertical}
+.fld ::placeholder{color:var(--ph)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btnRow{display:flex;gap:12px}
+.btnB{padding:13px 22px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-size:14px;font-weight:600;color:var(--ink2)}
+.btnB.pri{background:var(--orange-btn);border-color:var(--orange-btn);color:#fff}
+.btnB.full{width:100%}
+.claim{background:var(--sand);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.claim .t{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.claim b{font-size:15px;font-weight:600}
+.claim small{font-size:13px;line-height:19.5px;color:var(--muted2)}
+.muted{color:var(--muted2);font-size:13px;line-height:19.5px;margin:0}
+.segB{display:flex;padding:4px;background:var(--sand);border-radius:10px}
+.segB button{border:0;background:none;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:500;color:var(--muted2)}
+.segB button.on{background:#fff;color:var(--ink2);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--sand);border-radius:12px;padding:19px 16px 16px}
+.kpi.g{background:var(--pale2)}
+.kpi small{display:block;font-size:12px;color:var(--muted2)}
+.kpi b{font-size:26px;font-weight:700}.kpi span{font-size:13px;color:var(--muted2);margin-left:4px}
+.legend{display:flex;gap:20px;font-size:12px;color:var(--muted2)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:10px;border-radius:2px}
+.sand{background:var(--sand);border-radius:12px;padding:14px;margin:0;font-size:13px;line-height:20.15px}
+.linkO{color:var(--orange-btn);font-size:13px;font-weight:600}
+.prev small{display:block;font-size:13px;line-height:19.5px;color:var(--muted2)}
+.prev p{margin:0;font-size:14px;line-height:22.4px}
+.hist{background:#fff;border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+.hist h2{margin:0;padding:18px 24px 19px;font-size:17px;font-weight:600}
+.hist table{width:100%;border-collapse:collapse;font-size:14px}
+.hist th{text-align:left;font-size:12px;font-weight:500;color:var(--muted2);padding:12px 24px 12px 0;border-top:1px solid var(--line2)}
+.hist td{padding:9px 24px 9px 0;border-top:1px solid var(--line2)}
+.hist th:first-child,.hist td:first-child{padding-left:24px}
+/* ---------- Style C : espace médecin biologiste ---------- */
+.fC{font-family:'Plus Jakarta Sans',sans-serif;color:#1f2214}
+.sideC{width:240px;flex:none;background:#515739;padding:24px 16px;display:flex;flex-direction:column}
+.sideC .brand{display:flex;gap:8px;align-items:flex-start;padding:0 8px}
+.sideC .brand b{display:block;color:#fff;font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:25px}
+.sideC .brand b span{color:#df6630}
+.sideC .brand small{display:block;color:#e7eccb;opacity:.85;font-size:10.5px;margin-top:2px}
+.sideC hr{border:0;height:1px;background:rgba(231,236,203,.18);margin:20px 0 18px}
+.sideC nav{display:flex;flex-direction:column;gap:6px}
+.navC{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-radius:10px;color:#e7eccb;font-size:13px;font-weight:500}
+.navC svg{width:18px;height:18px}
+.navC.on{background:#fff;color:#1f2214;font-weight:700}
+.navC .cnt{margin-left:auto;background:#df6630;color:#fff;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:20px}
+.labC{margin-top:auto;background:rgba(0,0,0,.14);border-radius:10px;padding:11px 14px}
+.labC small{display:block;color:#e7eccb;opacity:.8;font-size:10.5px}.labC b{display:block;color:#fff;font-size:13px;margin-top:2px}
+.mainC{flex:1;min-width:0;background:#f6f7ee;padding:20px 28px 28px;display:flex;flex-direction:column;gap:16px}
+.topC{height:48px;background:#fff;border:1px solid #e4e6d8;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.topC .l,.topC .r{display:flex;align-items:center;gap:12px}
+.pillSeg{display:flex;gap:2px;padding:3px;background:#e9ebdd;border-radius:8px}
+.pillSeg button{border:0;background:none;padding:4px 11px;border-radius:6px;font-size:11px;font-weight:500;color:#5e6250}
+.pillSeg button.on{background:#515739;color:#fff;font-weight:600}
+.statusC{display:flex;align-items:center;gap:7px;height:23px;padding:0 12px;border-radius:20px;background:#e3f4ea;color:#17724a;font-size:11px;font-weight:600}
+.statusC i{width:6px;height:6px;border-radius:3px;background:#1fae6b}
+.iconBtn{width:34px;height:34px;border:1px solid #e4e6d8;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center}
+.iconBtn svg{width:16px;height:16px}
+.userC{display:flex;align-items:center;gap:9px;height:36px;padding:0 14px 0 3px;border:1px solid #e4e6d8;border-radius:22px;font-size:12.5px;font-weight:600}
+.avC{width:28px;height:28px;border-radius:14px;background:#515739;color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.avC.lg{width:40px;height:40px;border-radius:20px;font-size:13px}
+.avC.p{background:#f3dccf;color:#a8441a}
+.headC h1{margin:6px 0 0;font-size:25px;font-weight:800;letter-spacing:-.4px}
+.headC p{margin:6px 0 0;font-size:13px;color:#5e6250}
+.statsC{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stC{background:#eceee2;border-radius:12px;padding:12px 16px;height:69px;box-sizing:border-box}
+.stC.g{background:#dce4b8}
+.stC small{display:block;font-size:11.5px;color:#5e6250}.stC.g small{color:#3b3f28}
+.stC b{font-size:22px;font-weight:800}.stC span{font-size:12px;font-weight:500;color:#5e6250;margin-left:4px}
+.cardC{background:#fff;border:1px solid #e4e6d8;border-radius:14px;padding:18px 20px}
+.cardC h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.1px}
+.segC{display:inline-flex;gap:2px;padding:3px;background:#e9ebdd;border-radius:9px}
+.segC button{border:0;background:none;padding:6px 14px;border-radius:7px;font-size:12px;font-weight:500;color:#5e6250}
+.segC button.on{background:#fff;color:#1f2214;font-weight:700;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.searchC{display:flex;align-items:center;gap:8px;height:33px;padding:0 12px;border:1px solid #e4e6d8;border-radius:9px;background:#fff;font-size:12px;color:#5e6250}
+.searchC svg{width:15px;height:15px}
+.searchC input{border:0;outline:0;font-size:12px;flex:1;min-width:0;background:none}
+.tblC{width:100%;border-collapse:collapse;font-size:12.5px}
+.tblC th{text-align:left;font-size:11px;font-weight:600;color:#5e6250;padding:10px;border-bottom:1px solid #eceee2}
+.tblC td{padding:0 10px;height:55px;border-bottom:1px solid #eceee2}
+.tblC tr.sel td{background:#fbf1eb}
+.tblC tbody tr{cursor:pointer}
+.who{display:flex;align-items:center;gap:10px}.who b{display:block;font-size:12.5px}.who small{display:block;font-size:11px;color:#5e6250}
+.st{display:inline-flex;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.st.w{background:#fbebc8;color:#7a5410}.st.ok{background:#dce4b8;color:#3b3f28}.st.n{background:#e9ebdd;color:#5e6250}.st.r{background:#f3dccf;color:#7e3212}
+.bS{height:27px;padding:0 11px;border-radius:7px;border:1px solid #e4e6d8;background:#fff;font-size:11.5px;font-weight:700;color:#1f2214}
+.bS.d{background:#515739;border-color:#515739;color:#fff}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;color:#5e6250}
+.pager div{display:flex;gap:6px}
+.pager button{height:30px;min-width:30px;padding:0 10px;border:1px solid #e4e6d8;border-radius:8px;background:#fff;font-size:12px;font-weight:600;color:#1f2214}
+.pager button.on{background:#515739;border-color:#515739;color:#fff}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eceee2;font-size:12.5px}
+.kv span{color:#5e6250}.kv b{font-weight:700}
+.alertC{display:flex;gap:9px;align-items:flex-start;background:#f3dccf;border-radius:10px;padding:10px 12px;color:#7e3212;font-size:12px;line-height:17.4px}
+.alertC svg{width:16px;height:16px;flex:none;margin-top:1px}
+.lblC{display:block;font-size:12px;font-weight:600;margin:16px 0 6px}
+.daysC{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.dayC{height:46px;border:1px solid #e4e6d8;border-radius:9px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dayC small{font-size:10px;font-weight:600;color:#5e6250}.dayC b{font-size:15px;font-weight:800}
+.dayC.on{background:#515739;border-color:#515739}.dayC.on small{color:#e7eccb}.dayC.on b{color:#fff}
+.slotsC{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.slotC{height:31px;padding:0 12px;border:1px solid #e4e6d8;border-radius:8px;background:#fff;font-size:12px;font-weight:600}
+.slotC.on{background:#515739;border-color:#515739;color:#fff}
+.inC{width:100%;border:1px solid #e4e6d8;border-radius:9px;padding:10px 12px;font-size:12.5px;background:#fff;color:#1f2214}
+.inC::placeholder{color:#9a9e8b}
+textarea.inC{resize:vertical}
+select.inC{height:38px;padding:0 10px}
+.btnC{height:36px;padding:0 16px;border-radius:9px;border:1px solid #e4e6d8;background:#fff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btnC.pri{background:#c4521f;border-color:#c4521f;color:#fff}
+.btnC svg{width:15px;height:15px}
+.chipC{height:31px;padding:0 12px;border:1px solid #e4e6d8;border-radius:8px;background:#fff;font-size:12px;font-weight:600}
+.chipC.on{background:#515739;border-color:#515739;color:#fff}
+.tpl{height:27px;padding:0 12px;border:1px solid #e4e6d8;border-radius:20px;background:#fff;font-size:11.5px;font-weight:500;color:#5e6250}
+.tpl:hover{border-color:#515739;color:#1f2214}
+.okBanner{display:flex;gap:9px;align-items:center;background:#dce4b8;border-radius:10px;padding:10px 12px;font-size:12px;color:#3b3f28;margin-top:14px}
+.okBanner.bad{background:#f3dccf;color:#7e3212}
+.okBanner svg{width:16px;height:16px;flex:none}
+.pRow{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid transparent;border-radius:11px;cursor:pointer}
+.pRow.on{background:#fbf1eb;border-color:#f0d3c2}
+.pRow .t{flex:1}.pRow b{display:block;font-size:12.5px}.pRow small{display:block;font-size:11px;color:#5e6250}
+.pRow .d{font-size:11px;color:#5e6250}
+.dot{width:8px;height:8px;border-radius:4px;background:#df6630}
+.hNote{border:1px solid #e4e6d8;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.hNote .top{display:flex;align-items:center;gap:10px}.hNote .top .t{flex:1}
+.hNote p{margin:0;font-size:12.5px;line-height:19.4px}
+.colC{display:flex;flex-direction:column;gap:16px}
+
+/* ---------- Style D : administration ---------- */
+.fD{font-family:Inter,sans-serif;color:#26281a}
+.sideD{width:240px;flex:none;background:#4b5027;padding:22px 16px 26px;display:flex;flex-direction:column}
+.sideD .logo{padding:0 12px;margin-bottom:34px}
+.navD{display:flex;align-items:center;gap:12px;height:38px;padding:0 14px;border-radius:10px;color:#e4e6cf;font-size:13px;margin-bottom:6px}
+.navD svg{width:16px;height:16px}
+.navD.on{background:#fff;color:#26281a;font-weight:600}
+.spaceD{margin-top:auto;background:#3d411f;border-radius:10px;padding:11px 14px}
+.spaceD small{display:block;color:#b9bc9b;font-size:10px}.spaceD b{display:block;color:#fff;font-size:12px;margin-top:3px}
+.mainD{flex:1;min-width:0;background:#f5f2ea;padding:20px 22px 28px;display:flex;flex-direction:column;gap:18px}
+.topD{height:54px;background:#fff;border:1px solid #ece8db;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.topD .l,.topD .r{display:flex;align-items:center;gap:10px}
+.segD{display:flex;padding:2px;background:#f1eee4;border:1px solid #e0dccb;border-radius:8px}
+.segD button{border:0;background:none;padding:4px 10px;border-radius:6px;font-size:10px;color:#6b6d5a}
+.segD button.on{background:#4b5027;color:#fff}
+.statusD{display:flex;align-items:center;gap:6px;height:21px;padding:0 10px;border:1px solid #bfe6d1;background:#e6f6ee;border-radius:999px;color:#0b7a4b;font-size:10px;font-weight:600}
+.statusD i{width:6px;height:6px;border-radius:3px;background:#12b76a}
+.bellD{width:30px;height:30px;border:1px solid #e0dccb;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center}
+.bellD svg{width:14px;height:14px}
+.userD{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 4px;border:1px solid #e0dccb;border-radius:10px;font-size:13px;font-weight:500}
+.userD i{width:26px;height:26px;border-radius:13px;background:#4b5027;color:#fff;font-style:normal;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.headD{display:flex;justify-content:space-between;align-items:flex-end}
+.headD h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.3px}
+.headD p{margin:6px 0 0;font-size:12px;color:#6b6d5a}
+.btnD{height:34px;padding:0 16px;border:1px solid #e0dccb;border-radius:8px;background:#fff;font-size:12px;font-weight:600;color:#26281a}
+.btnD.pri{background:#e8601c;border-color:#e8601c;color:#fff}
+.statsD{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.stD{background:#f1eee4;border-radius:10px;padding:14px 16px;height:74px;box-sizing:border-box}
+.stD.g{background:#dce4bf}
+.stD small{display:block;font-size:11px;color:#6b6d5a}.stD b{font-size:24px;font-weight:700}.stD span{font-size:11px;color:#6b6d5a;margin-left:4px}
+.gridD{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.cardD{background:#fff;border:1px solid #ece8db;border-radius:14px;padding:20px}
+.segD2{display:inline-flex;padding:3px;background:#f1eee4;border-radius:8px}
+.segD2 button{border:0;background:none;padding:6px 14px;border-radius:6px;font-size:12px;color:#6b6d5a}
+.segD2 button.on{background:#fff;color:#26281a;font-weight:600}
+.searchD{height:34px;width:243px;border:1px solid #e0dccb;border-radius:8px;padding:0 12px;font-size:12px}
+.searchD::placeholder{color:#8a8c76}
+.tblD{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.tblD th{text-align:left;font-size:11px;font-weight:500;color:#6b6d5a;padding:10px 8px;border-bottom:1px solid #ece8db}
+.tblD td{padding:0 8px;height:44px;border-bottom:1px solid #ece8db}
+.tblD tbody tr{cursor:pointer}
+.tblD tr.sel td{background:#f8f6ef}
+.tblD td:first-child{font-weight:700}.tblD td:last-child{color:#6b6d5a}
+.bd{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:600}
+.bd.hi{background:#fbd9d6;color:#c0392b}.bd.mid{background:#fcebc8;color:#9a6410}.bd.lo{background:#ece8db;color:#4b4e3a}
+.bd.open{background:#fcebc8;color:#9a6410}.bd.prog{background:#ece8db;color:#4b4e3a}.bd.done{background:#dcebc4;color:#3b6b1f}
+.det h3{margin:0 0 22px;font-size:15px;font-weight:700}
+.det .who{padding-bottom:14px;border-bottom:1px solid #ece8db}
+.det .who i{width:40px;height:32px;border-radius:18px;background:#fce3d3;color:#e8601c;font-style:normal;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.det .who b{font-size:13px}.det .who small{font-size:11px;color:#6b6d5a}
+.det h4{margin:16px 0 8px;font-size:12px;font-weight:700}
+.det .msg{background:#f1eee4;border-radius:10px;padding:12px;font-size:12px;line-height:18px}
+.det textarea{width:100%;border:1px solid #e0dccb;border-radius:10px;background:#f8f6ef;padding:12px;font-size:12px;resize:vertical}
+.det .btns{display:flex;gap:10px;margin-top:20px}.det .btns button{flex:1}
+.headD .acts{display:flex;gap:10px}
+.searchD.big{height:38px;width:300px;background:#fff}
+.avD{width:30px;height:30px;border-radius:15px;background:#4b5027;color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.whoD{display:flex;align-items:center;gap:10px}.whoD b{display:block;font-size:12px;color:#1f2214}.whoD small{display:block;font-size:11px;color:#6b6d5a;font-weight:400}
+.tblD.plain td:first-child{font-weight:400}.tblD.plain td:last-child{color:inherit}
+.tblD td{height:52px}
+.bd.sus{background:#fbd9d6;color:#c0392b}
+.bS2{white-space:nowrap;flex:none;height:28px;padding:0 12px;border:1px solid #e0dccb;border-radius:8px;background:#fff;font-size:11px;font-weight:600;color:#26281a}
+.bS2.d{background:#4b5027;border-color:#4b5027;color:#fff}
+.bS2.warn{color:#c0392b;margin:0;display:inline-block;padding:0 12px;background:#fff}
+.pagerD{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #ece8db;font-size:13px;color:#6b6d5a}
+.pagerD div{display:flex;gap:8px}
+.pagerD button{height:28px;min-width:28px;padding:0 10px;border:1px solid #e0dccb;border-radius:8px;background:#fff;font-size:11px;font-weight:600;color:#26281a}
+.pagerD button.on{background:#4b5027;border-color:#4b5027;color:#fff}
+.labsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.labCard{background:#fff;border:1px solid #ece8db;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column}
+.labCard .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:14px;border-bottom:1px solid #ece8db}
+.labCard .t b{display:block;font-size:14px}.labCard .t small{display:block;font-size:11px;color:#6b6d5a;margin-top:3px}
+.labCard .r{display:flex;justify-content:space-between;font-size:12px;margin-top:12px}.labCard .r span{color:#6b6d5a}.labCard .r b{font-weight:700}
+.labCard .bS2{align-self:flex-start;margin-top:18px}
+.bd.slow{background:#fcebc8;color:#9a6410}.bd.off{background:#fbd9d6;color:#c0392b}.bd.on{background:#dcebc4;color:#3b6b1f}
+.empty{padding:24px;text-align:center;color:#6b6d5a;font-size:12px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-calcheck" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8.5 6 11a6 6 0 0 1-12 0c0-2.5 2-6 6-11z"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 3h8M7 15h10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 4-6 7-6s6 2 7 6M16 4a4 4 0 0 1 0 8M22 21c-.6-2.6-2-4.4-4-5.3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></symbol>
+  </defs>
+</svg>
+
+<nav class="toc" aria-label="Écrans"><strong>DiyLink</strong>
+  <a href="#auth">Authentification</a><a href="#accueil">Accueil</a><a href="#rdv">Rendez-vous</a>
+  <a href="#resultats">Résultats &amp; suivi</a><a href="#notes">Notes du médecin</a><a href="#profil">Profil santé</a><a href="#reclamations">Réclamations</a>
+  <span style="color:#dce4b8;opacity:.5">|</span><a href="#m-rdv">Médecin · Demandes</a><a href="#m-saisie">Médecin · Saisie</a><a href="#m-notes">Médecin · Notes</a><a href="#m-patients">Médecin · Patients</a>
+  <span style="color:#dce4b8;opacity:.5">|</span><a href="#a-validation">Admin · Validation médecin</a><a href="#a-reclamations">Admin · Réclamations</a><a href="#a-patients">Admin · Comptes patients</a><a href="#a-labs">Admin · Laboratoires</a>
+</nav>
+
+<!-- ===================== AUTHENTIFICATION ===================== -->
+<section class="screen" id="auth"><h2>Page authentification</h2>
+<div class="frame" style="min-height:900px">
+  <div class="authL">
+    <div class="logo" style="font-family:'Plus Jakarta Sans',sans-serif">
+      <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1c6 7.5 11 13 11 18.5A11 11 0 0 1 1 19.5C1 14 6 8.5 12 1z" fill="#DF6630"/><path d="M5 19.5h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Diy<span class="k">Link</span></span>
+    </div>
+    <h1>Votre glycémie,<br>suivie simplement.</h1>
+    <p class="lead">Rendez-vous au laboratoire, résultats et conseils de votre médecin biologiste, réunis sur une seule plateforme.</p>
+    <div class="feat"><div class="ic"><svg class="i"><use href="#i-cal"/></svg></div><div><strong>Rendez-vous en ligne</strong><span>Demandez un bilan, le laboratoire vous répond avec un horaire.</span></div></div>
+    <div class="feat"><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div><div><strong>Courbe sur 3 mois</strong><span>Visualisez l'évolution de vos valeurs et les plages de référence.</span></div></div>
+    <div class="feat"><div class="ic"><svg class="i"><use href="#i-file"/></svg></div><div><strong>Notes de votre médecin</strong><span>Recevez les conseils du médecin biologiste avec vos résultats.</span></div></div>
+    <svg viewBox="0 0 530 80" style="width:530px;height:80px;margin-top:auto" aria-hidden="true">
+      <rect x="0" y="36" width="512" height="34" rx="3" fill="#626848"/>
+      <polyline points="2,8 90,20 178,14 266,32 354,28 442,38 508,36" fill="none" stroke="#DF6630" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="508" cy="36" r="7" fill="#DF6630" stroke="#fff" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="authR">
+    <div class="langAuth" role="group" aria-label="Langue"><button class="on">Français</button><button class="ar">العربية</button><button>English</button></div>
+    <form class="authCard" onsubmit="return false">
+      <h2 id="authTitle">Bon retour parmi nous</h2>
+      <p class="sub" id="authSub">Connectez-vous pour suivre vos résultats.</p>
+      <div class="seg" role="tablist"><button type="button" class="on" data-auth="login">Connexion</button><button type="button" data-auth="signup">Inscription</button></div>
+      <span class="lbl">Je suis</span>
+      <div class="roles">
+        <button type="button" class="role on" data-role="patient"><svg class="i"><use href="#i-user"/></svg>Patient</button>
+        <button type="button" class="role" data-role="medecin"><svg class="i"><use href="#i-flask"/></svg>Médecin<br>biologiste</button>
+      </div>
+      <div class="signupOnly hidden">
+        <label class="lbl" for="fullname">Nom complet</label>
+        <input id="fullname" class="fieldA" type="text" placeholder="Prénom et nom">
+      </div>
+      <label class="lbl" for="mail">Adresse e-mail</label>
+      <input id="mail" class="fieldA" type="email" placeholder="nom@exemple.com">
+      <div class="signupOnly medOnly hidden">
+        <label class="lbl" for="justif">Justificatif professionnel</label>
+        <input id="justif" class="fieldA" type="file" style="padding-top:12px">
+      </div>
+      <div class="pwdRow"><label class="lbl" for="pwd">Mot de passe</label><a href="#" class="loginOnly">Mot de passe oublié ?</a></div>
+      <input id="pwd" class="fieldA" type="password" value="motdepasse">
+      <button class="cta" id="authCta">Se connecter</button>
+    </form>
+    <div class="privacy"><svg class="i"><use href="#i-lock"/></svg><span>Vos résultats et les notes de votre médecin sont strictement confidentiels : vous seul et votre laboratoire y avez accès.</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== ACCUEIL ===================== -->
+<section class="screen" id="accueil"><h2>Page accueil</h2>
+<div class="frame">
+  <aside class="sideA">
+    <div class="logo"><svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1c6 7.5 11 13 11 18.5A11 11 0 0 1 1 19.5C1 14 6 8.5 12 1z" fill="#DF6630"/><path d="M5 19.5h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diy<span class="k">Link</span></span></div>
+    <span class="welcome">Bienvenue</span>
+    <hr>
+    <nav aria-label="Menu visiteur">
+      <a class="navA" href="#auth"><svg class="i"><use href="#i-lock"/></svg>Authentification</a>
+      <a class="navA on" href="#accueil" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
+      <a class="navA" href="#rdv"><svg class="i"><use href="#i-cal"/></svg>Rendez-vous</a>
+    </nav>
+  </aside>
+  <div class="mainA">
+    <header class="topA">
+      <div class="langA" role="group" aria-label="Langue"><svg class="i"><use href="#i-globe"/></svg><button class="on">Français</button><button class="ar">العربية</button><button>English</button></div>
+      <div style="display:flex;align-items:center;gap:20px">
+        <a href="#" style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px"><svg class="i"><use href="#i-help"/></svg>Aide</a>
+        <span style="width:1px;height:28px;background:var(--line)"></span>
+        <a class="btnA" href="#auth" style="background:var(--olive);color:#fff;padding:0 22px"><svg class="i"><use href="#i-user"/></svg>Se connecter</a>
+      </div>
+    </header>
+    <div class="contentA">
+      <section class="hero">
+        <div class="txt">
+          <span class="pill">Laboratoire d'analyses médicales</span>
+          <h1>Vos analyses, du<br>prélèvement au résultat</h1>
+          <p>Prenez rendez-vous, suivez vos résultats en ligne et<br>partagez-les avec votre médecin, sans papier.</p>
+          <div class="actions">
+            <a class="btnA" href="#rdv" style="background:var(--orange);color:#fff"><svg class="i"><use href="#i-cal"/></svg>Prendre rendez-vous</a>
+            <a class="btnA" href="#resultats" style="border:1px solid var(--pale);color:#fff">Consulter mes résultats</a>
+          </div>
+        </div>
+        <div class="map" role="img" aria-label="Carte des laboratoires partenaires">
+          <svg viewBox="0 0 440 262" width="440" height="262">
+            <rect width="440" height="262" fill="#f1f3f4"/>
+            <path d="M0 0h120v60H0z" fill="#cde8c4"/><path d="M0 212c40-14 90-6 148 50H0z" fill="#aadaff"/><path d="M290 262c10-60 70-90 150-80v80z" fill="#cde8c4"/>
+            <rect x="252" y="100" width="70" height="52" rx="3" fill="#cde8c4"/>
+            <g fill="#e1e3e6"><rect x="14" y="68" width="88" height="40"/><rect x="150" y="16" width="72" height="48"/><rect x="246" y="16" width="80" height="48"/><rect x="352" y="18" width="74" height="46"/><rect x="18" y="98" width="96" height="60"/><rect x="150" y="98" width="72" height="60"/><rect x="352" y="98" width="74" height="60"/><rect x="150" y="190" width="110" height="56"/></g>
+            <g stroke="#fff" stroke-width="10"><path d="M0 84h440M0 176h440M134 0v262M236 0v262M340 0v262"/></g>
+            <path d="M-10 240C80 200 200 170 450 122" fill="none" stroke="#f6cf65" stroke-width="16"/>
+            <path d="M-10 240C80 200 200 170 450 122" fill="none" stroke="#fbe29a" stroke-width="10"/>
+            <text x="20" y="76" font-size="9" fill="#70757a" font-family="Inter">Rue des Oliviers</text>
+            <text x="372" y="112" font-size="9" fill="#70757a" font-family="Inter" transform="rotate(-5 372 112)">Av. de la Gare</text>
+            <text x="268" y="125" font-size="9" fill="#4f8a44" font-family="Inter">Parc central</text>
+            <g font-family="Inter" font-size="11" font-weight="700" fill="#c5221f" stroke="#fff" stroke-width="3" paint-order="stroke">
+              <text x="200" y="80">Labo El Amal</text><text x="314" y="157">Les Oliviers</text><text x="90" y="157">BioAnalyse Centre</text><text x="330" y="45">Ennour</text>
+            </g>
+            <g fill="#ea4335" stroke="#a52714" stroke-width="1">
+              <path d="M184 66c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z"/><path d="M298 142c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z"/><path d="M74 142c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z"/><path d="M392 48c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z"/>
+            </g>
+            <g fill="#7b1e14"><circle cx="184" cy="75" r="3"/><circle cx="298" cy="151" r="3"/><circle cx="74" cy="151" r="3"/><circle cx="392" cy="57" r="3"/></g>
+            <circle cx="240" cy="227" r="14" fill="#4285f4" opacity=".2"/><circle cx="240" cy="227" r="6" fill="#4285f4" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+      </section>
+
+      <div class="stats">
+        <div class="stat"><b>12</b><div><span>Laboratoires partenaires</span><small>Ouverts du lundi au samedi</small></div></div>
+        <div class="stat"><b>24 h</b><div><span>Délai moyen des résultats</span><small>Bilans sanguins courants</small></div></div>
+        <div class="stat"><b>3 200</b><div><span>Patients suivis</span><small>Dossiers actifs ce mois-ci</small></div></div>
+      </div>
+
+      <section style="display:flex;flex-direction:column;gap:14px">
+        <div class="rowHead"><h2 class="h2A">Nos laboratoires partenaires</h2><a class="seeAll" href="#">Voir les 12 laboratoires →</a></div>
+        <div class="grid4">
+          <div class="cardA lab"><div class="top"><span class="mono">EA</span><div><strong>Labo El Amal</strong><span class="addr">Centre-ville · Rue des Oliviers</span></div></div><div class="tags"><span class="chip">Bilan à jeun</span><span class="chip">HGPO</span></div><div class="hours"><svg class="i"><use href="#i-clock"/></svg>7h – 18h</div></div>
+          <div class="cardA lab"><div class="top"><span class="mono">LO</span><div><strong>Laboratoire Les Oliviers</strong><span class="addr">Quartier Nord · Av. de la Gare</span></div></div><div class="tags"><span class="chip">HbA1c</span><span class="chip">Bilan lipidique</span></div><div class="hours"><svg class="i"><use href="#i-clock"/></svg>7h – 16h</div></div>
+          <div class="cardA lab"><div class="top"><span class="mono">BA</span><div><strong>BioAnalyse Centre</strong><span class="addr">Zone Est · Bd de l'Indépendance</span></div></div><div class="tags"><span class="chip">HGPO</span><span class="chip o">Prélèvement à domicile</span></div><div class="hours"><svg class="i"><use href="#i-clock"/></svg>6h30 – 19h</div></div>
+          <div class="cardA lab"><div class="top"><span class="mono">EN</span><div><strong>Laboratoire Ennour</strong><span class="addr">Cité Universitaire · Rue 12</span></div></div><div class="tags"><span class="chip">Glycémie</span><span class="chip">NFS</span></div><div class="hours"><svg class="i"><use href="#i-clock"/></svg>7h – 17h</div></div>
+        </div>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:14px">
+        <h2 class="h2A">Comment ça marche</h2>
+        <div class="grid3">
+          <div class="cardA step"><span class="num">1</span><div><strong>Prenez rendez-vous</strong><span>Choisissez votre analyse, le laboratoire et un créneau.</span></div></div>
+          <div class="cardA step"><span class="num">2</span><div><strong>Prélèvement au laboratoire</strong><span>Respectez les consignes, par exemple à jeun 12 h.</span></div></div>
+          <div class="cardA step"><span class="num">3</span><div><strong>Résultats en ligne</strong><span>Vous et votre médecin êtes notifiés dès la validation.</span></div></div>
+        </div>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:14px">
+        <div class="rowHead"><h2 class="h2A">Analyses les plus demandées</h2><a class="seeAll" href="#">Voir toutes les analyses →</a></div>
+        <div class="grid4">
+          <div class="cardA an"><div class="head"><span class="ico"><svg class="i"><use href="#i-drop"/></svg></span><span class="meta">Résultat en 24 h</span></div><strong>Glycémie à jeun</strong><span class="desc">Dépistage et suivi du diabète</span><div><span class="chip">À jeun 12 h</span></div></div>
+          <div class="cardA an"><div class="head"><span class="ico"><svg class="i"><use href="#i-pulse"/></svg></span><span class="meta">Résultat en 48 h</span></div><strong>HbA1c</strong><span class="desc">Équilibre glycémique sur 3 mois</span><div><span class="chip">Sans jeûne</span></div></div>
+          <div class="cardA an"><div class="head"><span class="ico"><svg class="i"><use href="#i-clock"/></svg></span><span class="meta">Durée 2 h sur place</span></div><strong>HGPO (75 g)</strong><span class="desc">Dépistage du diabète gestationnel</span><div style="display:flex;gap:6px"><span class="chip">À jeun 12 h</span><span class="chip o">Sur rendez-vous</span></div></div>
+          <div class="cardA an"><div class="head"><span class="ico"><svg class="i"><use href="#i-heart"/></svg></span><span class="meta">Résultat en 24 h</span></div><strong>Bilan lipidique</strong><span class="desc">Cholestérol et triglycérides</span><div><span class="chip">À jeun 12 h</span></div></div>
+        </div>
+      </section>
+
+      <section class="ad" aria-label="Publicité">
+        <div class="adImg"><svg class="i"><use href="#i-img"/></svg><b>Image du produit</b><small>PNG transparent · 400 × 340</small></div>
+        <div>
+          <span class="adTag">Complément alimentaire</span>
+          <h3>VitaGluco+, votre allié au quotidien</h3>
+          <p>Complément alimentaire à base de chrome et d'extrait de cannelle, en accompagnement d'une alimentation équilibrée et d'une activité physique régulière.</p>
+          <div class="adPts"><span><svg class="i"><use href="#i-check"/></svg>Fabriqué en laboratoire<br>certifié</span><span><svg class="i"><use href="#i-check"/></svg>2 gélules par<br>jour</span><span><svg class="i"><use href="#i-check"/></svg>Disponible en<br>pharmacie</span></div>
+        </div>
+        <div class="offer"><div class="pct">−15 %</div><a class="btnA" href="#" style="background:var(--orange);color:#fff">Découvrir l'offre</a><small>Ne remplace pas un traitement médical.<br>Demandez conseil à votre médecin.</small></div>
+      </section>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== RENDEZ-VOUS ===================== -->
+<section class="screen" id="rdv"><h2>Page rendez-vous</h2>
+<div class="frame">
+  <aside class="sideA">
+    <div class="logo"><svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1c6 7.5 11 13 11 18.5A11 11 0 0 1 1 19.5C1 14 6 8.5 12 1z" fill="#DF6630"/><path d="M5 19.5h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diy<span class="k">Link</span></span></div>
+    <span class="welcome">Bienvenue</span>
+    <hr>
+    <nav aria-label="Menu visiteur">
+      <a class="navA" href="#auth"><svg class="i"><use href="#i-lock"/></svg>Authentification</a>
+      <a class="navA" href="#accueil"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
+      <a class="navA on" href="#rdv" aria-current="page"><svg class="i"><use href="#i-cal"/></svg>Rendez-vous</a>
+    </nav>
+  </aside>
+  <div class="mainA">
+    <header class="topA">
+      <div class="langA" role="group" aria-label="Langue"><svg class="i"><use href="#i-globe"/></svg><button class="on">Français</button><button class="ar">العربية</button><button>English</button></div>
+      <button class="btnA" style="background:#fff;border:1px solid var(--line);border-radius:999px;height:44px;padding:0 16px 0 6px;font-weight:600;color:var(--ink)"><span class="av" style="background:var(--olive);font-weight:700;font-size:13px">AB</span>Amine BEN SALAH<svg class="i" style="width:16px;height:16px;color:var(--muted)"><use href="#i-down"/></svg></button>
+    </header>
+    <div class="contentA" style="padding-top:28px;padding-bottom:32px;gap:20px;flex:1">
+      <div class="rdvHead">
+        <div><span class="pill">Prise de rendez-vous</span><h1>Réserver un prélèvement</h1><p>Choisissez votre laboratoire et un créneau. La confirmation arrive par SMS.</p></div>
+        <button class="btnA" style="background:var(--line);font-weight:500;color:var(--ink)"><svg class="i"><use href="#i-calcheck"/></svg>J'ai déjà un rendez-vous</button>
+      </div>
+      <div class="rdvGrid">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <section class="cardA labsCard">
+            <div class="cardHead"><h3>Laboratoire</h3><span>3 laboratoires proposent l'HGPO</span></div>
+            <div class="labOpts" role="radiogroup" aria-label="Laboratoire">
+              <button class="labOpt on" data-lab="Laboratoire 5" role="radio" aria-checked="true"><span class="radio"></span><span><strong>Laboratoire 5</strong><small>Rue des Oliviers · 1,2 km</small><span class="badge">Ouvert · 7h–18h</span></span></button>
+              <button class="labOpt" data-lab="Laboratoire 2" role="radio" aria-checked="false"><span class="radio"></span><span><strong>Laboratoire 2</strong><small>Av. de la Gare · 3,4 km</small><span class="badge">Ouvert · 7h–16h</span></span></button>
+              <button class="labOpt full" disabled role="radio" aria-checked="false"><span class="radio"></span><span><strong>Labo El Amal</strong><small>Centre-ville · 5,0 km</small><span class="badge o">Complet cette semaine</span></span></button>
+            </div>
+          </section>
+          <section class="cardA dtCard">
+            <div class="cardHead"><h3>Date et heure</h3><span>Octobre 2026</span></div>
+            <div class="days">
+              <button class="arrow" aria-label="Semaine précédente"><svg class="i"><use href="#i-left"/></svg></button>
+              <button class="day" data-day="24"><small>Ven</small><b>24</b></button>
+              <button class="day on" data-day="25"><small>Sam</small><b>25</b></button>
+              <button class="day" data-day="26"><small>Dim</small><b>26</b></button>
+              <button class="day" data-day="27"><small>Lun</small><b>27</b></button>
+              <button class="day" data-day="28"><small>Mar</small><b>28</b></button>
+              <button class="day" data-day="29"><small>Mer</small><b>29</b></button>
+              <button class="day" data-day="30"><small>Jeu</small><b>30</b></button>
+              <button class="arrow" aria-label="Semaine suivante"><svg class="i"><use href="#i-right"/></svg></button>
+            </div>
+            <div class="warn"><svg class="i"><use href="#i-alert"/></svg>HGPO : examen de 2 h à jeun, seuls les créneaux du matin sont proposés.</div>
+            <div class="slotLbl">Matin</div>
+            <div class="slots">
+              <button class="slot">07:00</button><button class="slot">07:30</button><button class="slot">08:00</button><button class="slot">08:30</button><button class="slot">09:00</button><button class="slot">09:30</button>
+              <button class="slot">10:00</button><button class="slot on">10:30</button>
+            </div>
+            <div class="slotLbl">Après-midi</div>
+            <div class="slots">
+              <button class="slot" disabled>13:30</button><button class="slot" disabled>14:00</button><button class="slot" disabled>14:30</button><button class="slot" disabled>15:00</button><button class="slot" disabled>15:30</button><button class="slot" disabled>16:00</button>
+            </div>
+          </section>
+          <div class="rdvBtns">
+            <a class="btnBack" href="#accueil"><svg class="i"><use href="#i-back"/></svg>Retour</a>
+            <button class="btnNext">Continuer<svg class="i"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <aside class="summary" aria-label="Récapitulatif">
+          <div class="h"><b>Récapitulatif</b><span>À jeun 12 h</span></div>
+          <div class="recap">
+            <div class="full"><b>Analyse</b><span>HGPO (75 g) · durée 2 h</span></div>
+            <div><b>Prescripteur</b><span>Dr K. Mansouri</span></div>
+            <div><b>Ordonnance</b><span>Ajoutée (PDF)</span></div>
+          </div>
+          <div class="before">Avant votre venue :</div>
+          <div class="chk"><i><svg class="i"><use href="#i-check"/></svg></i>Jeûne strict de 12 h (eau autorisée)</div>
+          <div class="chk"><i><svg class="i"><use href="#i-check"/></svg></i>Ordonnance et pièce d'identité</div>
+          <div class="chk"><i class="off"></i>Prévoir 2 h sur place (prises T0, T60, T120)</div>
+          <div class="sumFields">
+            <div><b>Horaire :</b><span id="sumTime">25 Octobre · 10:30</span></div>
+            <div><b>Lieu :</b><span id="sumLab">Laboratoire 5</span></div>
+          </div>
+          <div class="sumBtns"><button class="go">Continuer</button><button class="no">Annuler</button></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Barre latérale et barre supérieure communes (style B) -->
+<template id="sideB">
+  <aside class="sideB">
+    <div class="logo"><svg width="24" height="34" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 2c6 8 11 14 11 20a11 11 0 0 1-22 0C1 16 6 10 12 2z" fill="#DF6630"/><path d="M5 22h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diy<span class="k">Link</span></span></div>
+    <a class="navB" data-nav="accueil" href="#accueil"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
+    <a class="navB" data-nav="rdv" href="#rdv"><svg class="i"><use href="#i-cal"/></svg>Rendez-vous</a>
+    <a class="navB" data-nav="resultats" href="#resultats"><svg class="i"><use href="#i-trend"/></svg>Résultats &amp; suivi</a>
+    <a class="navB" data-nav="notes" href="#notes"><svg class="i"><use href="#i-file"/></svg>Notes du médecin</a>
+    <a class="navB" data-nav="profil" href="#profil"><svg class="i"><use href="#i-user"/></svg>Mon profil santé</a>
+    <a class="navB" data-nav="reclamations" href="#reclamations"><svg class="i"><use href="#i-msg"/></svg>Réclamations</a>
+    <div class="labBox"><small>Mon laboratoire</small><b>Laboratoire Les Jasmins</b></div>
+  </aside>
+</template>
+<template id="topB">
+  <header class="topB">
+    <div class="l">
+      <div class="langB" role="group" aria-label="Langue"><button class="on">Français</button><button class="ar">العربية</button><button>English</button></div>
+      <span class="status"><i></i>En service • Cobas 8000 connecté</span>
+    </div>
+    <div class="r">
+      <div class="frEn"><button class="on">FR</button><button>EN</button></div>
+      <button class="bell" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg></button>
+      <div class="user"><span class="av">AB</span>Amira Ben Salah</div>
+    </div>
+  </header>
+</template>
+
+<!-- ===================== RÉSULTATS & SUIVI ===================== -->
+<section class="screen" id="resultats"><h2>Page résultats</h2>
+<div class="frame" data-side="resultats">
+  <main class="mainB">
+    <div class="pageH"><h1>Résultats &amp; suivi</h1><p>Vos analyses des 3 derniers mois et les notes de votre médecin biologiste.</p></div>
+    <div class="cols" style="grid-template-columns:minmax(0,1fr) 338px">
+      <section class="cardB" style="gap:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="segB" role="tablist"><button class="on" data-kind="gaj">Glycémie à jeun</button><button data-kind="hba1c">HbA1c</button></div>
+          <button class="btnB" style="display:flex;gap:8px;align-items:center"><svg class="i"><use href="#i-dl"/></svg>Télécharger (PDF)</button>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><small>Dernière valeur</small><b id="kLast">1,08</b><span class="u">g/L</span></div>
+          <div class="kpi"><small>Moyenne sur 3 mois</small><b id="kAvg">1,23</b><span class="u">g/L</span></div>
+          <div class="kpi g"><small>Évolution depuis août</small><b id="kDelta">−0,34</b><span class="u">g/L</span></div>
+        </div>
+        <svg id="chart" viewBox="0 0 732 170" style="width:100%;height:auto" role="img" aria-label="Évolution de la glycémie à jeun sur 3 mois"></svg>
+        <div class="legend"><span><i style="background:var(--pale2)"></i><em id="refLbl" style="font-style:normal">Valeurs de référence : 0,70 – 1,10 g/L</em></span><span><i style="background:#ea6a24"></i>Vos résultats</span></div>
+      </section>
+      <div class="colR">
+        <section class="cardB" style="gap:14px">
+          <div class="person"><span class="ini">RT</span><div><b>Note du Dr Rania Trabelsi</b><small>Médecin biologiste · 10 nov.</small></div></div>
+          <p class="sand">Vos valeurs baissent régulièrement depuis août et sont revenues dans la plage de référence. Continuez vos efforts sur l’alimentation et prévoyez un contrôle HbA1c le mois prochain.</p>
+          <a class="linkO" href="#notes">Voir toutes les notes (4)</a>
+        </section>
+        <section class="cardB">
+          <h2>Notes précédentes</h2>
+          <div class="prev"><small>20 oct.</small><p>Légère baisse, continuez la marche quotidienne.</p></div>
+          <div class="prev"><small>29 sept.</small><p>Valeur encore au-dessus de la référence, à recontrôler dans 3 semaines.</p></div>
+        </section>
+        <a class="btnB full" href="#reclamations" style="text-align:center">Un souci ? Envoyer une réclamation</a>
+      </div>
+    </div>
+    <section class="hist">
+      <h2>Historique des résultats</h2>
+      <table>
+        <thead><tr><th style="width:130px">Date</th><th style="width:230px">Analyse</th><th style="width:140px">Valeur</th><th style="width:190px">Référence</th><th>Interprétation du labo</th></tr></thead>
+        <tbody id="histBody"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</section>
+
+<!-- ===================== NOTES DU MÉDECIN ===================== -->
+<section class="screen" id="notes"><h2>Page notes</h2>
+<div class="frame" data-side="notes">
+  <main class="mainB">
+    <div class="pageH"><h1>Notes du médecin</h1><p>Les messages et recommandations de votre médecin biologiste.</p></div>
+    <div class="cols">
+      <div class="col">
+        <div class="filters" role="group" aria-label="Filtrer"><button class="on">Toutes (4)</button><button>Glycémie</button><button>HbA1c</button></div>
+        <article class="cardB" style="gap:14px"><div class="person"><span class="ini">RT</span><div class="grow"><b>Dr Rania Trabelsi</b><small>Médecin biologiste · 10 nov.</small></div><span class="tag g">Nouvelle</span></div><p class="noteTxt">Vos valeurs baissent régulièrement depuis août et sont revenues dans la plage de référence. Continuez vos efforts sur l’alimentation et prévoyez un contrôle HbA1c le mois prochain.</p></article>
+        <article class="cardB" style="gap:14px"><div class="person"><span class="ini">RT</span><div class="grow"><b>Dr Rania Trabelsi</b><small>Médecin biologiste · 20 oct.</small></div></div><p class="noteTxt">Légère baisse, continuez la marche quotidienne.</p></article>
+        <article class="cardB" style="gap:14px"><div class="person"><span class="ini">RT</span><div class="grow"><b>Dr Rania Trabelsi</b><small>Médecin biologiste · 29 sept.</small></div></div><p class="noteTxt">Valeur encore au-dessus de la référence, à recontrôler dans 3 semaines.</p></article>
+        <article class="cardB" style="gap:14px"><div class="person"><span class="ini">RT</span><div class="grow"><b>Dr Rania Trabelsi</b><small>Médecin biologiste · 18 août</small></div></div><p class="noteTxt">Premier bilan : glycémie élevée. Mise en place d’un suivi régulier et de conseils d’hygiène de vie.</p></article>
+      </div>
+      <div class="colR">
+        <section class="cardB"><h2>Mon médecin</h2><div class="person"><span class="ini lg">RT</span><div><b>Dr Rania Trabelsi</b><small>Médecin biologiste<br>Laboratoire Les Jasmins · Hammam-Lif</small></div></div></section>
+        <section class="cardB"><h2>Écrire à mon médecin</h2>
+          <div class="fld"><label for="msgDoc">Message</label><textarea id="msgDoc" rows="4" placeholder="Ex. : j’ai une question sur mon dernier résultat."></textarea></div>
+          <button class="btnB pri full">Envoyer le message</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- ===================== PROFIL SANTÉ ===================== -->
+<section class="screen" id="profil"><h2>Page profil</h2>
+<div class="frame" data-side="profil">
+  <main class="mainB">
+    <div class="pageH"><h1>Mon profil santé</h1><p>Vos informations personnelles et médicales, visibles par votre laboratoire.</p></div>
+    <div class="cols">
+      <form class="col" onsubmit="return false">
+        <section class="cardB">
+          <div class="person"><span class="ini lg ol">AB</span><div><b style="font-size:17px">Amira Ben Salah</b><small>Patiente · Laboratoire Les Jasmins</small></div></div>
+          <div class="row2"><div class="fld"><label for="p1">Prénom</label><input id="p1" value="Amira"></div><div class="fld"><label for="p2">Nom</label><input id="p2" value="Ben Salah"></div></div>
+          <div class="row2"><div class="fld"><label for="p3">Date de naissance</label><input id="p3" placeholder="JJ / MM / AAAA"></div><div class="fld"><label for="p4">Sexe</label><select id="p4"><option>Femme</option><option>Homme</option></select></div></div>
+          <div class="row2"><div class="fld"><label for="p5">Téléphone</label><input id="p5" type="tel" placeholder="+216 XX XXX XXX"></div><div class="fld"><label for="p6">E-mail</label><input id="p6" type="email" placeholder="amira@exemple.com"></div></div>
+        </section>
+        <section class="cardB">
+          <h2>Informations médicales</h2>
+          <div class="row2"><div class="fld"><label for="m1">Taille</label><input id="m1" value="1,65 m"></div><div class="fld"><label for="m2">Poids</label><input id="m2" value="68 kg"></div></div>
+          <div class="row2"><div class="fld"><label for="m3">Groupe sanguin</label><input id="m3" value="A+"></div><div class="fld"><label for="m4">Type de suivi</label><input id="m4" value="Glycémie à jeun · HbA1c"></div></div>
+          <div class="fld"><label for="m5">Antécédents</label><textarea id="m5" rows="2" placeholder="Ex. : antécédents familiaux, maladies chroniques…"></textarea></div>
+          <div class="fld"><label for="m6">Traitements en cours</label><textarea id="m6" rows="2" placeholder="Ex. : aucun traitement"></textarea></div>
+          <div class="btnRow"><button class="btnB" type="reset">Annuler</button><button class="btnB pri">Enregistrer</button></div>
+        </section>
+      </form>
+      <div class="colR">
+        <section class="cardB"><h2>Mon laboratoire</h2><div><b style="font-size:15px;font-weight:600;display:block">Laboratoire Les Jasmins</b><p class="muted">Dr Rania Trabelsi · Hammam-Lif</p></div><button class="btnB full">Changer de laboratoire</button></section>
+        <section class="cardB"><h2>Confidentialité</h2><p class="muted">Vos résultats et notes ne sont visibles que par vous et votre laboratoire.</p></section>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- ===================== RÉCLAMATIONS ===================== -->
+<section class="screen" id="reclamations"><h2>Page réclamation</h2>
+<div class="frame" data-side="reclamations">
+  <main class="mainB">
+    <div class="pageH"><h1>Réclamations</h1><p>Un souci avec un résultat ou un rendez-vous ? Écrivez à votre laboratoire.</p></div>
+    <div class="cols" style="grid-template-columns:minmax(0,1fr) 480px">
+      <form class="cardB" onsubmit="return false">
+        <h2>Nouvelle réclamation</h2>
+        <div class="fld"><label for="r1">Motif</label><select id="r1"><option value="">Résultat incorrect / Retard / Rendez-vous / Autre</option><option>Résultat incorrect</option><option>Retard</option><option>Rendez-vous</option><option>Autre</option></select></div>
+        <div class="fld"><label for="r2">Analyse concernée</label><input id="r2" value="Glycémie à jeun · 10 nov."></div>
+        <div class="fld"><label for="r3">Message</label><textarea id="r3" rows="5" placeholder="Ex. : décrivez votre problème en quelques lignes."></textarea></div>
+        <div class="fld"><label for="r4">Pièce jointe (facultatif)</label><input id="r4" type="file" accept=".pdf,.jpg,.jpeg"></div>
+        <div class="btnRow"><button class="btnB" type="reset">Annuler</button><button class="btnB pri">Envoyer la réclamation</button></div>
+      </form>
+      <section class="cardB">
+        <h2>Mes réclamations</h2>
+        <div class="claim"><div class="t"><b>Résultat du 20 oct.</b><span class="tag g">Résolue</span></div><small>Envoyée le 22 oct. · réponse reçue</small></div>
+        <div class="claim"><div class="t"><b>Retard de rendez-vous</b><span class="tag p">En attente</span></div><small>Envoyée le 12 nov. · réponse sous 24 h en général</small></div>
+      </section>
+    </div>
+  </main>
+</div>
+</section>
+
+
+<!-- Barre latérale et barre supérieure communes (espace médecin) -->
+<template id="sideC">
+  <aside class="sideC">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 30" aria-hidden="true" style="margin-top:2px"><path d="M12 1c6 7.5 11 13 11 18.5A11 11 0 0 1 1 19.5C1 14 6 8.5 12 1z" fill="#DF6630"/><path d="M5 19.5h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Diy<span>Link</span></b><small>Espace médecin biologiste</small></div>
+    </div>
+    <hr>
+    <nav aria-label="Menu médecin">
+      <a class="navC" data-doc="m-rdv" href="#m-rdv"><svg class="i"><use href="#i-cal"/></svg>Demandes de RDV<span class="cnt">7</span></a>
+      <a class="navC" data-doc="m-saisie" href="#m-saisie"><svg class="i"><use href="#i-flask"/></svg>Saisie des résultats</a>
+      <a class="navC" data-doc="m-notes" href="#m-notes"><svg class="i"><use href="#i-file"/></svg>Notes aux patients</a>
+      <a class="navC" data-doc="m-patients" href="#m-patients"><svg class="i"><use href="#i-users"/></svg>Liste des patients</a>
+    </nav>
+    <div class="labC"><small>Mon laboratoire</small><b>Laboratoire Les Jasmins</b></div>
+  </aside>
+</template>
+<template id="topC">
+  <header class="topC">
+    <div class="l"><div class="pillSeg"><button class="on">Français</button><button class="ar">العربية</button><button>English</button></div><span class="statusC"><i></i>En service • Cobas 8000 connecté</span></div>
+    <div class="r"><div class="pillSeg"><button class="on">FR</button><button>EN</button></div><button class="iconBtn" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg></button><div class="userC"><span class="avC">RT</span>Dr Rania Trabelsi</div></div>
+  </header>
+</template>
+
+<!-- ===================== MÉDECIN : DEMANDES DE RDV ===================== -->
+<section class="screen" id="m-rdv"><h2>Médecin biologiste · Demandes de RDV</h2>
+<div class="frame fC" data-doc="m-rdv">
+  <main class="mainC">
+    <div class="headC"><h1>Demandes de rendez-vous</h1><p>Traitez les demandes des patients de votre laboratoire et indiquez vos disponibilités.</p></div>
+    <div class="statsC">
+      <div class="stC"><small>En attente</small><b>7</b></div>
+      <div class="stC"><small>Confirmés aujourd'hui</small><b>12</b></div>
+      <div class="stC"><small>Reportés</small><b>2</b></div>
+      <div class="stC g"><small>Délai moyen de réponse</small><b>1,2</b><span>h</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start">
+      <section class="cardC">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div class="segC"><button class="on">En attente (7)</button><button>Confirmés</button><button>Refusés</button></div>
+          <label class="searchC" style="width:250px"><svg class="i"><use href="#i-search"/></svg><input placeholder="Rechercher un patient…" aria-label="Rechercher un patient"></label>
+        </div>
+        <table class="tblC" id="rdvTable" style="margin-top:12px">
+          <thead><tr><th>Patient</th><th>Analyse</th><th>Date souhaitée</th><th>Statut</th><th></th></tr></thead>
+          <tbody>
+            <tr class="sel" data-p="Amira Ben Salah|AB|P-1042|HGPO (75 g) · 2 h|Jeûne strict 12 h"><td><div class="who"><span class="avC">AB</span><div><b>Amira Ben Salah</b><small>P-1042</small></div></div></td><td>HGPO (75 g)</td><td>Sam. 25 oct.</td><td><span class="st w">En attente</span></td><td style="text-align:right"><button class="bS">Refuser</button> <button class="bS d">Répondre</button></td></tr>
+            <tr data-p="Mohamed Trabelsi|MT|P-1041|Glycémie à jeun|Jeûne 8 h minimum"><td><div class="who"><span class="avC">MT</span><div><b>Mohamed Trabelsi</b><small>P-1041</small></div></div></td><td>Glycémie à jeun</td><td>Lun. 27 oct.</td><td><span class="st w">En attente</span></td><td style="text-align:right"><button class="bS">Refuser</button> <button class="bS d">Répondre</button></td></tr>
+            <tr data-p="Sana Gharbi|SG|P-1040|HbA1c|Sans jeûne"><td><div class="who"><span class="avC">SG</span><div><b>Sana Gharbi</b><small>P-1040</small></div></div></td><td>HbA1c</td><td>Mar. 28 oct.</td><td><span class="st w">En attente</span></td><td style="text-align:right"><button class="bS">Refuser</button> <button class="bS d">Répondre</button></td></tr>
+            <tr data-p="Youssef Mejri|YM|P-1039|Glycémie à jeun|Jeûne 8 h minimum"><td><div class="who"><span class="avC">YM</span><div><b>Youssef Mejri</b><small>P-1039</small></div></div></td><td>Glycémie à jeun</td><td>Mar. 28 oct.</td><td><span class="st ok">Confirmé</span></td><td style="text-align:right"><button class="bS">Voir</button></td></tr>
+            <tr data-p="Leila Hammami|LH|P-1038|HGPO (75 g) · 2 h|Jeûne strict 12 h"><td><div class="who"><span class="avC">LH</span><div><b>Leila Hammami</b><small>P-1038</small></div></div></td><td>HGPO (75 g)</td><td>Mer. 29 oct.</td><td><span class="st w">En attente</span></td><td style="text-align:right"><button class="bS">Refuser</button> <button class="bS d">Répondre</button></td></tr>
+            <tr data-p="Karim Jebali|KJ|P-1037|HbA1c|Sans jeûne"><td><div class="who"><span class="avC">KJ</span><div><b>Karim Jebali</b><small>P-1037</small></div></div></td><td>HbA1c</td><td>Jeu. 30 oct.</td><td><span class="st n">Reporté</span></td><td style="text-align:right"><button class="bS">Voir</button></td></tr>
+          </tbody>
+        </table>
+        <div class="pager"><span>Affichage 1–6 sur 7 demandes</span><div><button>Précédent</button><button class="on">1</button><button>2</button><button>Suivant</button></div></div>
+      </section>
+      <section class="cardC">
+        <h3>Demande sélectionnée</h3>
+        <div class="who" style="margin-top:16px"><span class="avC lg" id="selIni">AB</span><div><b style="font-size:14px" id="selName">Amira Ben Salah</b><small id="selSub">Patiente P-1042 · Demande du 20 oct.</small></div></div>
+        <div style="margin-top:10px">
+          <div class="kv"><span>Analyse</span><b id="selAn">HGPO (75 g) · 2 h</b></div>
+          <div class="kv"><span>Prescripteur</span><b>Dr K. Mansouri</b></div>
+          <div class="kv"><span>Ordonnance</span><b style="color:#a8441a">Ajoutée (PDF)</b></div>
+          <div class="kv"><span>Préparation</span><b id="selPrep">Jeûne strict 12 h</b></div>
+        </div>
+        <div class="alertC" style="margin-top:14px"><svg class="i"><use href="#i-alert"/></svg>HGPO : examen de 2 h à jeun, seuls les créneaux du matin sont proposés.</div>
+        <span class="lblC">Indiquer ma disponibilité</span>
+        <div class="daysC" id="docDays">
+          <button class="dayC"><small>VEN</small><b>24</b></button><button class="dayC on"><small>SAM</small><b>25</b></button><button class="dayC"><small>DIM</small><b>26</b></button><button class="dayC"><small>LUN</small><b>27</b></button><button class="dayC"><small>MAR</small><b>28</b></button><button class="dayC"><small>MER</small><b>29</b></button>
+        </div>
+        <div class="slotsC" id="docSlots"><button class="slotC">07:00</button><button class="slotC">07:30</button><button class="slotC">08:00</button><button class="slotC">08:30</button><button class="slotC">09:00</button><button class="slotC">09:30</button><button class="slotC">10:00</button><button class="slotC on">10:30</button></div>
+        <label class="lblC" for="docMsg">Message au patient (facultatif)</label>
+        <textarea id="docMsg" class="inC" rows="2" placeholder="Ex. : merci d'apporter votre ordonnance…"></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px"><button class="btnC">Refuser</button><button class="btnC pri"><svg class="i"><use href="#i-check"/></svg>Confirmer le créneau</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- ===================== MÉDECIN : SAISIE DES RÉSULTATS ===================== -->
+<section class="screen" id="m-saisie"><h2>Médecin biologiste · Saisie des résultats</h2>
+<div class="frame fC" data-doc="m-saisie">
+  <main class="mainC">
+    <div class="headC"><h1>Saisie des résultats</h1><p>Enregistrez les résultats d'analyse d'un patient de votre laboratoire. Ils sont visibles uniquement par le patient.</p></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start">
+      <form class="cardC" style="padding:24px" onsubmit="return false">
+        <h3>Nouveau résultat</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px">
+          <div><label class="lblC" for="sP">Patient</label><select id="sP" class="inC" style="height:50px"><option>Amira Ben Salah · P-1042</option><option>Mohamed Trabelsi · P-1041</option><option>Sana Gharbi · P-1040</option></select></div>
+          <div><label class="lblC" for="sA">Analyse</label><select id="sA" class="inC"><option>Glycémie à jeun</option><option>HbA1c</option><option>HGPO (75 g)</option></select></div>
+          <div><label class="lblC" for="sD">Date de prélèvement</label><input id="sD" class="inC" type="date" value="2026-11-20"></div>
+          <div><label class="lblC" for="sR">Demande de RDV liée</label><select id="sR" class="inC"><option>RDV du 20 nov. · 08:30</option></select></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 200px 1fr;gap:0 16px">
+          <div><label class="lblC" for="sV">Valeur mesurée</label><input id="sV" class="inC" value="1,08" style="border-color:#c4521f;box-shadow:0 0 0 3px #fbf1eb;font-size:15px;font-weight:700"></div>
+          <div><label class="lblC" for="sU">Unité</label><select id="sU" class="inC" style="background:#f6f7ee"><option>g/L</option><option>mmol/L</option></select></div>
+          <div><span class="lblC">Valeurs de référence</span><div class="inC" style="background:#f6f7ee;color:#5e6250">0,70 – 1,10 g/L</div></div>
+        </div>
+        <div class="okBanner" id="sBanner"><svg class="i"><use href="#i-check"/></svg><span><b id="sBannerT">Dans la plage de référence.</b> Le statut est affiché au patient avec l'unité et les valeurs de référence.</span></div>
+        <label class="lblC" for="sC">Commentaire du laboratoire (facultatif)</label>
+        <textarea id="sC" class="inC" rows="3" placeholder="Ex. : prélèvement réalisé à jeun depuis 12 h…"></textarea>
+        <label class="lblC" for="sF">Pièce jointe (facultatif)</label>
+        <label class="inC" style="display:flex;align-items:center;gap:8px;color:#9a9e8b;cursor:pointer"><svg class="i" style="width:15px;height:15px"><use href="#i-clip"/></svg>Ajouter un fichier (PDF, JPG)<input id="sF" type="file" hidden></label>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:20px">
+          <span style="display:flex;gap:6px;align-items:center;font-size:12px;color:#5e6250;flex:1"><svg class="i" style="width:14px;height:14px"><use href="#i-lock"/></svg>Confidentiel : inaccessible à l'administrateur.</span>
+          <button class="btnC" type="reset">Annuler</button><button class="btnC">Enregistrer en brouillon</button><button class="btnC pri"><svg class="i"><use href="#i-check"/></svg>Publier le résultat</button>
+        </div>
+      </form>
+      <div class="colC">
+        <section class="cardC">
+          <div class="who"><span class="avC lg">AB</span><div><b style="font-size:14px">Amira Ben Salah</b><small>P-1042 · Diabète type 2 · 38 ans</small></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+            <div class="stC"><small>Dernière valeur</small><b>1,15</b><span>g/L</span></div>
+            <div class="stC g"><small>Évolution depuis août</small><b>−0,22</b><span>g/L</span></div>
+          </div>
+          <svg viewBox="0 0 358 110" style="width:100%;height:auto;margin-top:6px" role="img" aria-label="Glycémie de 1,37 à 1,15 g/L depuis août">
+            <rect x="19" y="50" width="320" height="38" fill="#dce4b8" opacity=".7"/>
+            <polyline points="31,18 109,30 187,44 265,55 341,63" fill="none" stroke="#df6630" stroke-width="2"/>
+            <g fill="#fff" stroke="#df6630" stroke-width="2"><circle cx="31" cy="18" r="3.5"/><circle cx="109" cy="30" r="3.5"/><circle cx="187" cy="44" r="3.5"/><circle cx="265" cy="55" r="3.5"/><circle cx="341" cy="63" r="4.5"/></g>
+            <g font-size="9" fill="#5e6250" font-family="Inter"><text x="23" y="104">Août</text><text x="170" y="104">Oct.</text><text x="302" y="104">Nov.</text></g>
+          </svg>
+          <div style="display:flex;gap:14px;font-size:11px;margin-top:6px"><span style="color:#5e6250">▪ Plage 0,70–1,10 g/L</span><span style="color:#a8441a">▪ Résultats</span></div>
+        </section>
+        <section class="cardC">
+          <h3>Saisies récentes</h3>
+          <div class="pRow" style="padding:12px 0;cursor:default"><span class="avC p">MT</span><div class="t"><b>Mohamed Trabelsi</b><small>Glycémie à jeun · 1,64 g/L</small></div><span class="st ok">Publié</span></div>
+          <div class="pRow" style="padding:12px 0;cursor:default"><span class="avC p">SG</span><div class="t"><b>Sana Gharbi</b><small>HbA1c · 5,9 %</small></div><span class="st ok">Publié</span></div>
+          <div class="pRow" style="padding:12px 0;cursor:default"><span class="avC p">YM</span><div class="t"><b>Youssef Mejri</b><small>Glycémie à jeun · 1,86 g/L</small></div><span class="st n">Brouillon</span></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- ===================== MÉDECIN : NOTES AUX PATIENTS ===================== -->
+<section class="screen" id="m-notes"><h2>Médecin biologiste · Notes aux patients</h2>
+<div class="frame fC" data-doc="m-notes">
+  <main class="mainC">
+    <div class="headC"><h1>Notes aux patients</h1><p>Rédigez des conseils personnalisés, visibles uniquement par le patient concerné.</p></div>
+    <div style="display:grid;grid-template-columns:330px minmax(0,1fr) 290px;gap:18px;align-items:start">
+      <section class="cardC" style="padding:16px">
+        <label class="searchC"><svg class="i"><use href="#i-search"/></svg><input placeholder="Rechercher un patient…" aria-label="Rechercher un patient"></label>
+        <div class="segC" style="margin:12px 0 10px"><button class="on">Tous (86)</button><button>À contrôler (9)</button></div>
+        <div id="noteList">
+          <div class="pRow on" data-n="Amira Ben Salah"><span class="avC">AB</span><div class="t"><b>Amira Ben Salah</b><small>P-1042 · Type 2</small></div><span class="d">Aujourd'hui</span><span class="dot"></span></div>
+          <div class="pRow" data-n="Mohamed Trabelsi"><span class="avC p">MT</span><div class="t"><b>Mohamed Trabelsi</b><small>P-1041 · Type 1</small></div><span class="d">20 oct.</span></div>
+          <div class="pRow" data-n="Sana Gharbi"><span class="avC p">SG</span><div class="t"><b>Sana Gharbi</b><small>P-1040 · Type 2</small></div><span class="d">29 sept.</span></div>
+          <div class="pRow" data-n="Youssef Mejri"><span class="avC p">YM</span><div class="t"><b>Youssef Mejri</b><small>P-1039 · Type 1</small></div><span class="d">18 août</span></div>
+          <div class="pRow" data-n="Leila Hammami"><span class="avC p">LH</span><div class="t"><b>Leila Hammami</b><small>P-1038 · Type 1</small></div><span class="d">—</span></div>
+          <div class="pRow" data-n="Karim Jebali"><span class="avC p">KJ</span><div class="t"><b>Karim Jebali</b><small>P-1037 · Type 2</small></div><span class="d">12 nov.</span></div>
+        </div>
+      </section>
+      <div class="colC">
+        <section class="cardC" style="padding:20px 22px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Nouvelle note pour <span id="noteFor">Amira Ben Salah</span></h3><span class="st ok">Dernière valeur : 1,08 g/L</span></div>
+          <span class="lblC">Sujet</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" id="subjects"><button class="chipC on">Glycémie</button><button class="chipC">HbA1c</button><button class="chipC">Alimentation</button><button class="chipC">Rappel de contrôle</button></div>
+          <span class="lblC">Modèles rapides</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="tpl" data-t="Vos valeurs sont en baisse, continuez vos efforts.">Valeurs en baisse</button>
+            <button class="tpl" data-t="Merci de refaire un contrôle dans 3 semaines.">Contrôle dans 3 semaines</button>
+            <button class="tpl" data-t="Rappel : restez à jeun 8 h avant le prélèvement (l'eau est autorisée).">Rappel du jeûne</button>
+            <button class="tpl" data-t="Je vous conseille d'en parler à votre médecin traitant.">Consulter votre médecin</button>
+          </div>
+          <label class="lblC" for="noteMsg">Message</label>
+          <textarea id="noteMsg" class="inC" rows="4" maxlength="500" placeholder="Ex. : vos valeurs sont revenues dans la plage de référence, continuez vos efforts…"></textarea>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:14px">
+            <span style="display:flex;gap:6px;align-items:center;font-size:12px;color:#5e6250;flex:1"><svg class="i" style="width:14px;height:14px"><use href="#i-lock"/></svg><span>Visible uniquement par la patiente · <span id="noteCount">0</span> / 500 caractères</span></span>
+            <button class="btnC">Brouillon</button><button class="btnC pri"><svg class="i"><use href="#i-send"/></svg>Envoyer la note</button>
+          </div>
+        </section>
+        <section class="cardC" style="padding:20px 22px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Historique des notes</h3><span style="font-size:12px;color:#5e6250">3 notes envoyées</span></div>
+          <div class="colC" style="gap:12px">
+            <div class="hNote"><div class="top"><span class="avC p">RT</span><div class="t who" style="display:block"><b>Dr Rania Trabelsi</b><small>Aujourd'hui</small></div><span class="st n">Glycémie</span></div><p>Valeur à surveiller, merci de refaire un contrôle HbA1c le mois prochain.</p></div>
+            <div class="hNote"><div class="top"><span class="avC p">RT</span><div class="t who" style="display:block"><b>Dr Rania Trabelsi</b><small>20 oct.</small></div><span class="st n">Glycémie</span></div><p>Légère baisse, continuez la marche quotidienne.</p></div>
+            <div class="hNote"><div class="top"><span class="avC p">RT</span><div class="t who" style="display:block"><b>Dr Rania Trabelsi</b><small>29 sept.</small></div><span class="st n">Glycémie</span></div><p>Valeur encore au-dessus de la référence, à recontrôler dans 3 semaines.</p></div>
+          </div>
+        </section>
+      </div>
+      <div class="colC">
+        <section class="cardC">
+          <h3>Patiente</h3>
+          <div class="who" style="margin:14px 0 6px"><span class="avC lg">AB</span><div><b style="font-size:14px">Amira Ben Salah</b><small>P-1042 · Diabète type 2</small></div></div>
+          <div class="kv"><span>Dernière glycémie</span><b>1,08 g/L</b></div>
+          <div class="kv"><span>Moyenne 3 mois</span><b>1,23 g/L</b></div>
+          <div class="kv"><span>Évolution</span><b style="color:#17724a">−0,34 g/L</b></div>
+          <div class="kv" style="border:0"><span>Prochain RDV</span><b>25 oct. · 10:30</b></div>
+        </section>
+        <section class="cardC">
+          <h3>Message de la patiente</h3>
+          <div style="background:#f6f7ee;border:1px solid #eceee2;border-radius:12px;padding:14px 16px;margin-top:14px">
+            <div class="who"><span class="avC">AB</span><div><b>Amira Ben Salah</b><small>Hier · 18:42</small></div></div>
+            <p style="margin:10px 0 0;font-size:12.5px;line-height:19.4px">Bonjour docteur, puis-je manger avant le prélèvement si je bois seulement de l'eau ?</p>
+          </div>
+          <button class="btnC" style="width:100%;margin-top:12px">Répondre</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
+<!-- ===================== MÉDECIN : LISTE DES PATIENTS ===================== -->
+<section class="screen" id="m-patients"><h2>Médecin biologiste · Liste des patients</h2>
+<div class="frame fC" data-doc="m-patients">
+  <main class="mainC">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end"><div class="headC"><h1>Liste des patients</h1><p>Les patients rattachés à votre laboratoire, avec leurs dernières valeurs.</p></div>
+      <label class="searchC" style="width:300px"><svg class="i"><use href="#i-search"/></svg><input id="patSearch" placeholder="Rechercher un patient…" aria-label="Rechercher un patient"></label></div>
+    <div class="statsC">
+      <div class="stC"><small>Total patients</small><b>86</b></div>
+      <div class="stC g"><small>Suivis actifs</small><b>79</b></div>
+      <div class="stC"><small>À contrôler</small><b>9</b></div>
+      <div class="stC"><small>Nouveaux ce mois</small><b>6</b></div>
+    </div>
+    <section class="cardC" style="padding:18px 22px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="segC" id="patSeg"><button class="on" data-f="all">Tous</button><button data-f="ctrl">À contrôler</button><button data-f="ok">Stables</button><button data-f="new">Nouveaux</button></div>
+        <div style="display:flex;gap:8px"><button class="btnC" style="height:33px"><svg class="i"><use href="#i-filter"/></svg>Filtrer</button><button class="btnC" style="height:33px"><svg class="i"><use href="#i-export"/></svg>Exporter</button></div>
+      </div>
+      <table class="tblC" id="patTable" style="margin-top:12px">
+        <thead><tr><th>Patient</th><th>ID</th><th>Type de diabète</th><th>Dernière glycémie</th><th>Tendance</th><th>Dernière analyse</th><th>Statut</th><th style="text-align:right">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="pager"><span>Affichage 1–6 sur 86 patients</span><div><button>Précédent</button><button class="on">1</button><button>2</button><button>3</button><button>Suivant</button></div></div>
+    </section>
+  </main>
+</div>
+</section>
+
+<!-- ===================== ADMIN : RÉCLAMATIONS ===================== -->
+<section class="screen" id="a-reclamations"><h2>Administrateur · Réclamations</h2>
+<div class="frame fD" data-admin="a-reclamations" style="min-height:900px">
+  <main class="mainD">
+    <div class="headD"><div><h1>Réclamations</h1><p>Suivez et traitez les réclamations envoyées par les patients.</p></div><button class="btnD">Exporter</button></div>
+    <div class="statsD">
+      <div class="stD"><small>Ouvertes</small><b>9</b></div>
+      <div class="stD"><small>En cours</small><b>5</b></div>
+      <div class="stD"><small>Résolues ce mois</small><b>41</b></div>
+      <div class="stD g"><small>Délai moyen de réponse</small><b>1,8</b><span>jour</span></div>
+    </div>
+    <div class="gridD">
+      <section class="cardD">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="segD2" id="recSeg"><button class="on" data-f="all">Toutes (55)</button><button data-f="open">Ouvertes</button><button data-f="prog">En cours</button><button data-f="done">Résolues</button></div>
+          <input class="searchD" id="recSearch" placeholder="Rechercher une réclamation…" aria-label="Rechercher une réclamation">
+        </div>
+        <table class="tblD" id="recTable">
+          <thead><tr><th>N°</th><th>Patient</th><th>Objet</th><th>Priorité</th><th>Statut</th><th>Date</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section class="cardD det">
+        <h3 id="recTitle">Réclamation R-2031</h3>
+        <div class="who"><i id="recIni">AB</i><div><b id="recName">Amira Ben Salah</b><small id="recMeta">Patiente P-1042 · 10 nov. à 18:42</small></div></div>
+        <h4>Objet</h4><div id="recObj" style="font-size:12px">Valeur affichée incorrecte</div>
+        <h4 style="margin-top:22px">Message du patient</h4><div class="msg" id="recMsg">La valeur de ma glycémie du 10 nov. ne correspond pas au résultat reçu du laboratoire. Pouvez-vous vérifier ?</div>
+        <h4 style="margin-top:22px">Votre réponse</h4><textarea rows="2" placeholder="Écrire une réponse au patient…" aria-label="Votre réponse"></textarea>
+        <div class="btns"><button class="btnD" id="recResolve">Marquer résolue</button><button class="btnD pri">Répondre</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+</section>
+
+
+<!-- Barre latérale et barre supérieure communes (administration) -->
+<template id="sideD">
+  <aside class="sideD">
+    <div class="logo"><svg width="26" height="32" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1c6 7.5 11 13 11 18.5A11 11 0 0 1 1 19.5C1 14 6 8.5 12 1z" fill="#DF6630"/><path d="M5 19.5h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="color:#df6630">DiyLink</span></div>
+    <a class="navD" data-adm="dash" href="#"><svg class="i"><use href="#i-grid"/></svg>Tableau de bord</a>
+    <a class="navD" data-adm="a-validation" href="#a-validation"><svg class="i"><use href="#i-shield"/></svg>Validation médecin</a>
+    <a class="navD" data-adm="a-reclamations" href="#a-reclamations"><svg class="i"><use href="#i-msg"/></svg>Réclamations</a>
+    <a class="navD" data-adm="a-patients" href="#a-patients"><svg class="i"><use href="#i-user"/></svg>Comptes patients</a>
+    <a class="navD" data-adm="a-labs" href="#a-labs"><svg class="i"><use href="#i-flask"/></svg>Laboratoires</a>
+    <div class="spaceD"><small>Espace</small><b>Administration DiyLink</b></div>
+  </aside>
+</template>
+<template id="topD">
+  <header class="topD">
+    <div class="l"><div class="segD"><button class="on">Français</button><button class="ar">العربية</button><button>English</button></div><span class="statusD"><i></i>En service • Cobas 8000 connecté</span></div>
+    <div class="r"><div class="segD"><button class="on">FR</button><button>EN</button></div><button class="bellD" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg></button><div class="userD"><i>AD</i>Admin DiyLink</div></div>
+  </header>
+</template>
+
+<!-- ===================== ADMIN : VALIDATION MÉDECIN ===================== -->
+<section class="screen" id="a-validation"><h2>Administrateur · Validation médecin</h2>
+<div class="frame fD" data-admin="a-validation" style="min-height:900px">
+  <main class="mainD">
+    <div class="headD"><div><h1>Validation médecin</h1><p>Validez les demandes d'inscription des médecins biologistes avant leur accès à la plateforme.</p></div>
+      <div class="acts"><button class="btnD">Exporter</button><button class="btnD" id="valAll" style="background:#4b5027;border-color:#4b5027;color:#fff">Tout valider (<span class="vCount">5</span>)</button></div></div>
+    <div class="statsD">
+      <div class="stD"><small>En attente</small><b class="vCount">5</b></div>
+      <div class="stD"><small>Validés aujourd'hui</small><b id="vOk">28</b></div>
+      <div class="stD"><small>Rejetés</small><b id="vKo">2</b></div>
+      <div class="stD g"><small>Délai moyen de validation</small><b>1,4</b><span>h</span></div>
+    </div>
+    <section class="cardD">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div class="segD2"><button class="on">En attente (<span class="vCount">5</span>)</button><button>Validés</button><button>Rejetés</button></div>
+        <input class="searchD" id="valSearch" placeholder="Rechercher un médecin…" aria-label="Rechercher un médecin">
+      </div>
+      <table class="tblD plain" id="valTable">
+        <thead><tr><th>Médecin</th><th>E-mail</th><th>ID</th><th>N° laboratoire</th><th>Justificatif</th><th style="text-align:right">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</section>
+
+<!-- ===================== ADMIN : COMPTES PATIENTS ===================== -->
+<section class="screen" id="a-patients"><h2>Administrateur · Comptes patients</h2>
+<div class="frame fD" data-admin="a-patients" style="min-height:900px">
+  <main class="mainD">
+    <div class="headD"><div><h1>Comptes patients</h1><p>Gérez les comptes des patients diabétiques et leurs médecins référents.</p></div>
+      <input class="searchD big" id="accSearch" placeholder="Rechercher un patient…" aria-label="Rechercher un patient"></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:11px">
+      <div class="stD"><small>Total patients</small><b>1 248</b></div>
+      <div class="stD g"><small>Comptes actifs</small><b>1 102</b></div>
+    </div>
+    <section class="cardD">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="segD2" id="accSeg"><button class="on" data-f="all">Tous</button><button data-f="on">Actifs</button></div>
+        <button class="btnD">Exporter</button>
+      </div>
+      <table class="tblD plain" id="accTable">
+        <thead><tr><th>Patient</th><th>ID</th><th>Type de diabète</th><th>Laboratoire</th><th>Médecin référent</th><th>Statut</th><th style="text-align:right">Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="pagerD"><span>Affichage 1–6 sur 1 248 patients</span><div><button>Précédent</button><button class="on">1</button><button>2</button><button>3</button><button>Suivant</button></div></div>
+    </section>
+  </main>
+</div>
+</section>
+
+<!-- ===================== ADMIN : LABORATOIRES ===================== -->
+<section class="screen" id="a-labs"><h2>Administrateur · Laboratoires</h2>
+<div class="frame fD" data-admin="a-labs" style="min-height:900px">
+  <main class="mainD">
+    <div class="headD"><div><h1>Laboratoires</h1><p>Suivez les laboratoires partenaires et la synchronisation de leurs analyseurs.</p></div>
+      <div class="acts"><input class="searchD big" id="labSearch" placeholder="Rechercher un laboratoire…" aria-label="Rechercher un laboratoire"><button class="btnD pri">+ Ajouter un laboratoire</button></div></div>
+    <div class="statsD">
+      <div class="stD"><small>Laboratoires partenaires</small><b>14</b></div>
+      <div class="stD g"><small>En service</small><b>12</b></div>
+      <div class="stD"><small>Hors ligne</small><b>2</b></div>
+      <div class="stD"><small>Résultats reçus aujourd'hui</small><b>386</b></div>
+    </div>
+    <div class="labsGrid" id="labsGrid"></div>
+  </main>
+</div>
+</section>
+
+<script>
+// Barre latérale et barre supérieure communes (style B)
+document.querySelectorAll('.frame[data-side]').forEach(f => {
+  const side = document.getElementById('sideB').content.cloneNode(true);
+  side.querySelector(`[data-nav="${f.dataset.side}"]`).classList.add('on');
+  f.prepend(side);
+  f.querySelector('.mainB').prepend(document.getElementById('topB').content.cloneNode(true));
+});
+
+// Groupes à choix unique
+function single(sel, cb){ document.querySelectorAll(sel).forEach(b => b.addEventListener('click', () => {
+  if (b.disabled) return;
+  b.parentElement.querySelectorAll(sel).forEach(x => { x.classList.remove('on'); if (x.hasAttribute('aria-checked')) x.setAttribute('aria-checked','false'); });
+  b.classList.add('on'); if (b.hasAttribute('aria-checked')) b.setAttribute('aria-checked','true');
+  cb && cb(b);
+}));}
+['.langA button','.langAuth button','.langB button','.frEn button','.filters button'].forEach(s => single(s));
+
+// Authentification
+let authMode = 'login', authRole = 'patient';
+function syncAuth(){
+  const su = authMode === 'signup';
+  document.getElementById('authTitle').textContent = su ? 'Créer un compte' : 'Bon retour parmi nous';
+  document.getElementById('authSub').textContent = su ? 'Quelques informations suffisent pour commencer.' : 'Connectez-vous pour suivre vos résultats.';
+  document.getElementById('authCta').textContent = su ? (authRole === 'medecin' ? 'Envoyer ma demande d’inscription' : 'Créer mon compte') : 'Se connecter';
+  document.querySelectorAll('.signupOnly').forEach(e => e.classList.toggle('hidden', !su || (e.classList.contains('medOnly') && authRole !== 'medecin')));
+  document.querySelectorAll('.loginOnly').forEach(e => e.classList.toggle('hidden', su));
+}
+single('.seg button', b => { authMode = b.dataset.auth; syncAuth(); });
+single('.role', b => { authRole = b.dataset.role; syncAuth(); });
+
+// Rendez-vous
+const months = {24:'24 Octobre',25:'25 Octobre',26:'26 Octobre',27:'27 Octobre',28:'28 Octobre',29:'29 Octobre',30:'30 Octobre'};
+let rdvDay = 25, rdvTime = '10:30';
+const syncRdv = () => document.getElementById('sumTime').textContent = `${months[rdvDay]} · ${rdvTime}`;
+single('.labOpt', b => document.getElementById('sumLab').textContent = b.dataset.lab);
+single('.day', b => { rdvDay = b.dataset.day; syncRdv(); });
+document.querySelectorAll('.slot').forEach(b => b.addEventListener('click', () => {
+  if (b.disabled) return;
+  document.querySelectorAll('.slot').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); rdvTime = b.textContent; syncRdv();
+}));
+
+// Résultats & suivi
+const DATA = {
+  gaj:{name:'Glycémie à jeun',unit:'g/L',dec:2,ref:[0.70,1.10],min:0.70,max:1.45,
+    pts:[['18 août',1.42],['8 sept.',1.30],['29 sept.',1.21],['20 oct.',1.15],['10 nov.',1.08]]},
+  hba1c:{name:'HbA1c',unit:'%',dec:1,ref:[4.0,6.0],min:4.0,max:8.0,
+    pts:[['18 août',7.6],['29 sept.',7.1],['10 nov.',6.6]]}
+};
+const fmt = (v,d) => v.toFixed(d).replace('.',',');
+function renderKind(k){
+  const S = DATA[k], W = 732, H = 170, n = S.pts.length;
+  const y = v => H - (v - S.min) / (S.max - S.min) * H;
+  const x = i => 22 + i * ((W - 44) / (n - 1));
+  const bandTop = y(S.ref[1]);
+  const pts = S.pts.map((p,i) => [x(i), Math.max(6, y(p[1]))]);
+  document.getElementById('chart').innerHTML =
+    `<rect x="0" y="${bandTop}" width="${W}" height="${H - bandTop}" fill="#dce3b4" opacity=".75"/>` +
+    `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#ea6a24" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` +
+    pts.map((p,i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#ea6a24"><title>${S.pts[i][0]} : ${fmt(S.pts[i][1],S.dec)} ${S.unit}</title></circle>`).join('');
+  document.getElementById('chart').setAttribute('aria-label', `Évolution ${S.name} sur 3 mois`);
+  const vals = S.pts.map(p => p[1]), last = vals[n-1], avg = vals.reduce((a,b) => a+b,0)/n;
+  document.getElementById('kLast').textContent = fmt(last,S.dec);
+  document.getElementById('kAvg').textContent = fmt(avg,S.dec);
+  document.getElementById('kDelta').textContent = '−' + fmt(vals[0]-last,S.dec);
+  document.querySelectorAll('.kpi .u').forEach(u => u.textContent = S.unit);
+  const refTxt = `${fmt(S.ref[0],S.dec === 2 ? 2 : 1)} – ${fmt(S.ref[1],S.dec === 2 ? 2 : 1)} ${S.unit}`;
+  document.getElementById('refLbl').textContent = 'Valeurs de référence : ' + refTxt;
+  document.getElementById('histBody').innerHTML = S.pts.slice().reverse().slice(0,3).map(p => {
+    const ok = p[1] >= S.ref[0] && p[1] <= S.ref[1];
+    return `<tr><td>${p[0]}</td><td>${S.name}</td><td style="font-weight:600">${fmt(p[1],S.dec)} ${S.unit}</td><td>${refTxt}</td><td><span class="tag ${ok ? 'g' : 'r'}">${ok ? 'Dans la plage' : 'Au-dessus de la plage'}</span></td></tr>`;
+  }).join('');
+}
+single('.segB button', b => renderKind(b.dataset.kind));
+renderKind('gaj');
+
+// ---------- Espace médecin ----------
+document.querySelectorAll('.frame[data-doc]').forEach(f => {
+  const side = document.getElementById('sideC').content.cloneNode(true);
+  side.querySelector(`[data-doc="${f.dataset.doc}"]`).classList.add('on');
+  f.prepend(side);
+  f.querySelector('.mainC').prepend(document.getElementById('topC').content.cloneNode(true));
+});
+['.pillSeg button','.segC button','#docDays .dayC','#docSlots .slotC','#subjects .chipC'].forEach(s => single(s));
+
+// Demandes : sélection d'une ligne
+document.querySelectorAll('#rdvTable tbody tr').forEach(tr => tr.addEventListener('click', () => {
+  document.querySelectorAll('#rdvTable tbody tr').forEach(x => x.classList.remove('sel'));
+  tr.classList.add('sel');
+  const [name, ini, id, an, prep] = tr.dataset.p.split('|');
+  selName.textContent = name; selIni.textContent = ini; selAn.textContent = an; selPrep.textContent = prep;
+  selSub.textContent = `${id} · Demande du 20 oct.`;
+}));
+
+// Saisie : statut selon la valeur
+const sV = document.getElementById('sV');
+sV.addEventListener('input', () => {
+  const v = parseFloat(sV.value.replace(',', '.'));
+  const ok = v >= 0.70 && v <= 1.10;
+  sBanner.classList.toggle('bad', !ok && !isNaN(v));
+  sBannerT.textContent = isNaN(v) ? 'Saisissez une valeur.' : ok ? 'Dans la plage de référence.' : (v > 1.10 ? 'Au-dessus de la plage de référence.' : 'En dessous de la plage de référence.');
+});
+
+// Notes : patient, modèles rapides, compteur
+document.querySelectorAll('#noteList .pRow').forEach(r => r.addEventListener('click', () => {
+  document.querySelectorAll('#noteList .pRow').forEach(x => x.classList.remove('on'));
+  r.classList.add('on'); noteFor.textContent = r.dataset.n;
+}));
+const noteMsg = document.getElementById('noteMsg');
+const countNote = () => noteCount.textContent = noteMsg.value.length;
+noteMsg.addEventListener('input', countNote);
+document.querySelectorAll('.tpl').forEach(b => b.addEventListener('click', () => {
+  noteMsg.value = (noteMsg.value ? noteMsg.value.trim() + ' ' : '') + b.dataset.t; countNote(); noteMsg.focus();
+}));
+
+// Liste des patients
+const PATS = [
+  ['Amira Ben Salah','AB','amira.bs@mail.tn','P-1042','Type 2','1,08 g/L','down','Sam. 25 oct.','ok'],
+  ['Mohamed Trabelsi','MT','m.trabelsi@mail.tn','P-1041','Type 1','1,64 g/L','up','Lun. 20 oct.','ctrl'],
+  ['Sana Gharbi','SG','sana.gharbi@mail.tn','P-1040','Type 2','0,92 g/L','flat','12 oct.','ok'],
+  ['Youssef Mejri','YM','y.mejri@mail.tn','P-1039','Type 1','1,86 g/L','up','Mar. 14 oct.','ctrl'],
+  ['Leila Hammami','LH','leila.h@mail.tn','P-1038','Type 1','0,98 g/L','down','08 oct.','ok'],
+  ['Karim Jebali','KJ','karim.jebali@mail.tn','P-1037','Type 2','1,21 g/L','up','02 oct.','ctrl']
+];
+const spark = { down:['2,3 14,6 26,12 40,14','#17724a'], up:['2,15 14,12 26,8 40,4','#c4521f'], flat:['2,9 12,8 22,10 32,9 40,9','#5e6250'] };
+let patFilter = 'all';
+function renderPats(){
+  const q = (document.getElementById('patSearch').value || '').toLowerCase();
+  document.querySelector('#patTable tbody').innerHTML = PATS.filter(p => (patFilter === 'all' || (patFilter === 'new' ? false : p[8] === patFilter)) && p[0].toLowerCase().includes(q)).map(p => {
+    const [pts, col] = spark[p[6]], ctrl = p[8] === 'ctrl';
+    return `<tr><td><div class="who"><span class="avC">${p[1]}</span><div><b>${p[0]}</b><small>${p[2]}</small></div></div></td><td>${p[3]}</td><td>${p[4]}</td><td style="font-weight:700;color:${ctrl ? '#a8441a' : '#1f2214'}">${p[5]}</td><td><svg width="42" height="18" viewBox="0 0 42 18" role="img" aria-label="Tendance"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/></svg></td><td>${p[7]}</td><td><span class="st ${ctrl ? 'r' : 'ok'}">${ctrl ? 'À contrôler' : 'Actif'}</span></td><td style="text-align:right"><button class="bS">Note</button> <button class="bS d">Voir</button></td></tr>`;
+  }).join('') || '<tr><td colspan="8" style="color:#5e6250">Aucun patient.</td></tr>';
+}
+document.querySelectorAll('#patSeg button').forEach(b => b.addEventListener('click', () => { patFilter = b.dataset.f; renderPats(); }));
+document.getElementById('patSearch').addEventListener('input', renderPats);
+renderPats();
+
+// ---------- Admin : réclamations ----------
+const RECS = [
+  ['R-2031','Amira Ben Salah','AB','Valeur affichée incorrecte','hi','open','10 nov.','Patiente P-1042 · 10 nov. à 18:42','La valeur de ma glycémie du 10 nov. ne correspond pas au résultat reçu du laboratoire. Pouvez-vous vérifier ?'],
+  ['R-2030','Mohamed Trabelsi','MT','Résultat non reçu','mid','prog','09 nov.','Patient P-1041 · 09 nov. à 09:15','Mon prélèvement date de 3 jours et je n’ai toujours pas de résultat.'],
+  ['R-2029','Sana Gharbi','SG','Problème de connexion','lo','done','08 nov.','Patiente P-1040 · 08 nov. à 21:03','Je n’arrive plus à me connecter depuis mon téléphone.'],
+  ['R-2028','Youssef Mejri','YM','Note du médecin manquante','mid','prog','07 nov.','Patient P-1039 · 07 nov. à 12:30','Le médecin m’a dit avoir laissé une note mais je ne la vois pas.'],
+  ['R-2027','Leila Hammami','LH','Export PDF impossible','lo','done','06 nov.','Patiente P-1038 · 06 nov. à 16:48','Le bouton de téléchargement PDF ne fonctionne pas.'],
+  ['R-2026','Karim Jebali','KJ','Rendez-vous non affiché','hi','done','05 nov.','Patient P-1037 · 05 nov. à 08:02','Mon rendez-vous confirmé n’apparaît pas dans mon espace.']
+];
+const PRI = {hi:'Haute',mid:'Moyenne',lo:'Basse'}, STA = {open:'Ouverte',prog:'En cours',done:'Résolue'};
+let recFilter = 'all', recSel = 'R-2031';
+function renderRecs(){
+  const q = recSearch.value.toLowerCase();
+  document.querySelector('#recTable tbody').innerHTML = RECS.filter(r => (recFilter === 'all' || r[5] === recFilter) && (r[0] + r[1] + r[3]).toLowerCase().includes(q)).map(r =>
+    `<tr data-id="${r[0]}" class="${r[0] === recSel ? 'sel' : ''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[3]}</td><td><span class="bd ${r[4]}">${PRI[r[4]]}</span></td><td><span class="bd ${r[5]}">${STA[r[5]]}</span></td><td>${r[6]}</td></tr>`).join('') || '<tr><td colspan="6" style="font-weight:400;color:#6b6d5a">Aucune réclamation.</td></tr>';
+  document.querySelectorAll('#recTable tbody tr[data-id]').forEach(tr => tr.addEventListener('click', () => { recSel = tr.dataset.id; showRec(); renderRecs(); }));
+}
+function showRec(){
+  const r = RECS.find(x => x[0] === recSel);
+  recTitle.textContent = 'Réclamation ' + r[0]; recName.textContent = r[1]; recIni.textContent = r[2];
+  recMeta.textContent = r[7]; recObj.textContent = r[3]; recMsg.textContent = r[8];
+}
+document.querySelectorAll('#recSeg button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#recSeg button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  recFilter = b.dataset.f; renderRecs();
+}));
+recSearch.addEventListener('input', renderRecs);
+recResolve.addEventListener('click', () => { RECS.find(x => x[0] === recSel)[5] = 'done'; renderRecs(); });
+renderRecs();
+
+// ---------- Administration : barres communes ----------
+document.querySelectorAll('.frame[data-admin]').forEach(f => {
+  const side = document.getElementById('sideD').content.cloneNode(true);
+  side.querySelector(`[data-adm="${f.dataset.admin}"]`).classList.add('on');
+  f.prepend(side);
+  f.querySelector('.mainD').prepend(document.getElementById('topD').content.cloneNode(true));
+  f.querySelectorAll('.segD button').forEach(b => b.addEventListener('click', () => { b.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); }));
+});
+
+// Validation médecin
+const DOCS = [
+  ['Dr Hatem Bouzid','Hatem25.bouzid@gmail.com','M0J02','L156'],
+  ['Dr Rania Trabelsi','trabelsiRania32@gmail.com','M3B04','L53'],
+  ['Dr Salma Karoui','KarouiSalmaa@gmail.com','M1C05','L231'],
+  ['Dr Salma Karoui','KarouiSalmaa@gmail.com','M1J03','L123'],
+  ['Dr Hatem Bouzid','Hatem25.bouzid@gmail.com','M0M06','L147']
+];
+function renderDocs(){
+  const q = valSearch.value.toLowerCase();
+  document.querySelectorAll('.vCount').forEach(e => e.textContent = DOCS.length);
+  const rows = DOCS.filter(d => (d[0] + d[1]).toLowerCase().includes(q));
+  document.querySelector('#valTable tbody').innerHTML = rows.map(d =>
+    `<tr data-id="${d[2]}"><td style="font-weight:700">${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td style="font-weight:600;font-size:11px">${d[3]}</td><td><a href="#" style="color:#a8441a;font-weight:600">Voir (PDF)</a></td><td style="text-align:right"><button class="bS2" data-act="ko">Rejeter</button> <button class="bS2 d" data-act="ok">Valider</button></td></tr>`).join('')
+    || '<tr><td colspan="6" class="empty">Aucune demande en attente.</td></tr>';
+  document.querySelectorAll('#valTable button[data-act]').forEach(b => b.addEventListener('click', () => {
+    const id = b.closest('tr').dataset.id, i = DOCS.findIndex(d => d[2] === id);
+    DOCS.splice(i, 1);
+    const el = document.getElementById(b.dataset.act === 'ok' ? 'vOk' : 'vKo'); el.textContent = +el.textContent + 1;
+    renderDocs();
+  }));
+}
+valSearch.addEventListener('input', renderDocs);
+valAll.addEventListener('click', () => { vOk.textContent = +vOk.textContent + DOCS.length; DOCS.length = 0; renderDocs(); });
+renderDocs();
+
+// Comptes patients
+const ACC = [
+  ['Amira Ben Salah','AB','amira.bs@mail.tn','P-1042','Type 2','Laboratoire Les Jasmins','Dr Rania Trabelsi','on'],
+  ['Mohamed Trabelsi','MT','m.trabelsi@mail.tn','P-1041','Type 1','Laboratoire Bizerta Santé','Dr Hatem Bouzid','on'],
+  ['Sana Gharbi','SG','sana.gharbi@mail.tn','P-1040','Type 2','Laboratoire El Manar','Dr Rania Trabelsi','wait'],
+  ['Youssef Mejri','YM','y.mejri@mail.tn','P-1039','Type 1','Laboratoire Carthage','Dr Salma Karoui','on'],
+  ['Leila Hammami','LH','leila.h@mail.tn','P-1038','Type 1','Laboratoire El Manar','Dr Salma Karoui','sus'],
+  ['Karim Jebali','KJ','karim.jebali@mail.tn','P-1037','Type 2','Laboratoire Les Jasmins','Dr Hatem Bouzid','on']
+];
+const ACC_ST = {on:['on','Actif'], wait:['open','En attente'], sus:['sus','Suspendu']};
+let accFilter = 'all';
+function renderAcc(){
+  const q = accSearch.value.toLowerCase();
+  document.querySelector('#accTable tbody').innerHTML = ACC.filter(a => (accFilter === 'all' || a[7] === 'on') && (a[0] + a[3]).toLowerCase().includes(q)).map(a => {
+    const [cls, lbl] = ACC_ST[a[7]];
+    return `<tr data-id="${a[3]}"><td><div class="whoD"><span class="avD">${a[1]}</span><div><b>${a[0]}</b><small>${a[2]}</small></div></div></td><td>${a[3]}</td><td>${a[4]}</td><td style="font-weight:700">${a[5]}</td><td>${a[6]}</td><td><span class="bd ${cls}">${lbl}</span></td><td><div style="display:flex;gap:6px;justify-content:flex-end"><button class="bS2">Voir</button><button class="bS2 ${a[7] === 'sus' ? '' : 'warn'}" data-tog>${a[7] === 'sus' ? 'Réactiver' : 'Désactiver'}</button></div></td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="empty">Aucun patient.</td></tr>';
+  document.querySelectorAll('#accTable [data-tog]').forEach(b => b.addEventListener('click', () => {
+    const a = ACC.find(x => x[3] === b.closest('tr').dataset.id); a[7] = a[7] === 'sus' ? 'on' : 'sus'; renderAcc();
+  }));
+}
+document.querySelectorAll('#accSeg button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#accSeg button').forEach(x => x.classList.remove('on')); b.classList.add('on'); accFilter = b.dataset.f; renderAcc();
+}));
+accSearch.addEventListener('input', renderAcc);
+renderAcc();
+
+// Laboratoires
+const LABS = [
+  ['Laboratoire Les Jasmins','Tunis','on','En service','Cobas 8000',312],
+  ['Laboratoire El Manar','Tunis','on','En service','Sysmex XN-1000',248],
+  ['Laboratoire Avicenne','Sfax','on','En service','Cobas 6000',190],
+  ['Laboratoire Carthage','Ariana','slow','Synchro lente','Architect c4000',164],
+  ['Laboratoire Médina','Sousse','on','En service','Cobas 8000',141],
+  ['Laboratoire Bizerta Santé','Bizerte','off','Hors ligne','Vitros 350',93]
+];
+function renderLabs(){
+  const q = labSearch.value.toLowerCase();
+  labsGrid.innerHTML = LABS.filter(l => (l[0] + l[1]).toLowerCase().includes(q)).map(l =>
+    `<article class="labCard"><div class="t"><div><b>${l[0]}</b><small>${l[1]}</small></div><span class="bd ${l[2]}">${l[3]}</span></div><div class="r"><span>Analyseur</span><b>${l[4]}</b></div><div class="r"><span>Patients liés</span><b>${l[5]}</b></div><button class="bS2">Voir le détail</button></article>`).join('')
+    || '<div class="empty" style="grid-column:1/-1">Aucun laboratoire.</div>';
+}
+labSearch.addEventListener('input', renderLabs);
+renderLabs();
+</script>
+</body>
+</html>
