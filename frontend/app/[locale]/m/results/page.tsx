@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui/Icon';
 import { ResultsChart } from '@/components/results/ResultsChart';
@@ -17,6 +18,8 @@ interface PatientOverview {
 export default function DoctorResultsPage() {
   const t = useTranslations('doctorResults');
   const tc = useTranslations('common');
+  const searchParams = useSearchParams();
+  const preselectedPatientId = searchParams.get('patientId');
 
   const [patients, setPatients] = useState<PatientOverview[]>([]);
   const [analysisTypes, setAnalysisTypes] = useState<AnalysisType[]>([]);
@@ -35,7 +38,11 @@ export default function DoctorResultsPage() {
   useEffect(() => {
     api.get<PatientOverview[]>('/doctor/patients').then((list) => {
       setPatients(list);
-      if (list[0]) setPatientId(list[0].patient._id);
+      if (preselectedPatientId && list.some((p) => p.patient._id === preselectedPatientId)) {
+        setPatientId(preselectedPatientId);
+      } else if (list[0]) {
+        setPatientId(list[0].patient._id);
+      }
     }).catch(() => {});
     api.get<AnalysisType[]>('/analysis-types').then((types) => {
       setAnalysisTypes(types);

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui/Icon';
 import { api, ApiError } from '@/lib/apiClient';
@@ -31,6 +32,8 @@ export default function DoctorNotesPage() {
   const t = useTranslations('doctorNotes');
   const tc = useTranslations('common');
   const locale = useLocale();
+  const searchParams = useSearchParams();
+  const preselectedPatientId = searchParams.get('patientId');
 
   const [patients, setPatients] = useState<PatientOverview[]>([]);
   const [listFilter, setListFilter] = useState<'all' | 'ctrl'>('all');
@@ -47,7 +50,11 @@ export default function DoctorNotesPage() {
   useEffect(() => {
     api.get<PatientOverview[]>('/doctor/patients').then((list) => {
       setPatients(list);
-      if (list[0]) setPatientId(list[0].patient._id);
+      if (preselectedPatientId && list.some((p) => p.patient._id === preselectedPatientId)) {
+        setPatientId(preselectedPatientId);
+      } else if (list[0]) {
+        setPatientId(list[0].patient._id);
+      }
     }).catch(() => {});
   }, []);
 

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/lib/apiClient';
+import { downloadCsv } from '@/lib/csv';
 import type { DoctorProfile, Lab } from '@/lib/types';
 
 type Tab = 'pending' | 'validated' | 'rejected';
@@ -55,6 +56,20 @@ export default function AdminValidationPage() {
     refresh();
   }
 
+  function handleExport() {
+    downloadCsv(
+      `medecins_${tab}`,
+      doctors.map((d) => ({
+        medecin: `Dr ${d.firstName} ${d.lastName}`,
+        email: typeof d.userId === 'object' ? d.userId.email : '',
+        id: d._id,
+        laboratoire: typeof d.labId === 'object' ? (d.labId as Lab).name : '',
+        matricule: d.licenceNumber,
+        statut: d.validationStatus,
+      })),
+    );
+  }
+
   return (
     <>
       <div className="headD">
@@ -63,7 +78,9 @@ export default function AdminValidationPage() {
           <p>{t('lead')}</p>
         </div>
         <div className="acts">
-          <button className="btnD">{t('export')}</button>
+          <button className="btnD" onClick={handleExport} disabled={doctors.length === 0}>
+            {t('export')}
+          </button>
           {tab === 'pending' && doctors.length > 0 && (
             <button className="btnD" style={{ background: '#4b5027', borderColor: '#4b5027', color: '#fff' }} onClick={validateAll}>
               {t('validateAll', { count: doctors.length })}

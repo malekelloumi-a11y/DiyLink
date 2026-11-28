@@ -7,7 +7,8 @@ import { Icon } from '@/components/ui/Icon';
 import { ResultsChart } from '@/components/results/ResultsChart';
 import { api } from '@/lib/apiClient';
 import { formatDate, formatNumber } from '@/lib/dateUtils';
-import type { DoctorProfile, Note, Result } from '@/lib/types';
+import { useAuth } from '@/lib/auth-context';
+import type { DoctorProfile, Note, PatientProfile, Result } from '@/lib/types';
 
 const TABS = [
   { code: 'gaj', key: 'tabGaj' as const },
@@ -17,6 +18,7 @@ const TABS = [
 export default function ResultsPage() {
   const t = useTranslations('results');
   const locale = useLocale();
+  const { user } = useAuth();
 
   const [tab, setTab] = useState<'gaj' | 'hba1c'>('gaj');
   const [results, setResults] = useState<Result[]>([]);
@@ -56,6 +58,60 @@ export default function ResultsPage() {
     return `${doc.firstName[0]}${doc.lastName[0]}`.toUpperCase();
   };
 
+  function handleDownloadPdf() {
+    const profile = user?.profile as PatientProfile | undefined;
+    const patientName = profile ? `${profile.firstName} ${profile.lastName}` : '';
+    const analysisName = t(TABS.find((tt) => tt.code === tab)!.key);
+    const rowsHtml = sorted
+      .slice()
+      .reverse()
+      .map(
+        (r) => `<tr>
+          <td>${r.sampledAt}</td>
+          <td>${fmt(r.value)} ${r.unit}</td>
+          <td>${fmt(r.referenceMin)} – ${fmt(r.referenceMax)} ${r.unit}</td>
+          <td>${r.interpretation === 'in_range' ? t('inRange') : r.interpretation === 'above_range' ? t('aboveRange') : t('belowRange')}</td>
+        </tr>`,
+      )
+      .join('');
+
+    const win = window.open('', '_blank', 'width=820,height=1000');
+    if (!win) return;
+    win.document.write(`<!doctype html>
+      <html lang="${locale}">
+      <head>
+        <meta charset="utf-8">
+        <title>${analysisName} — ${patientName}</title>
+        <style>
+          body{font-family:Inter,system-ui,sans-serif;color:#2b2e1f;padding:32px}
+          h1{font-size:20px;margin:0 0 4px}
+          p{margin:0 0 20px;color:#6b6f62;font-size:13px}
+          table{width:100%;border-collapse:collapse;font-size:13px}
+          th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e6e4d8}
+          th{color:#6b6f62;font-weight:600}
+          .kpis{display:flex;gap:24px;margin-bottom:24px}
+          .kpi b{display:block;font-size:22px}
+          .kpi small{color:#6b6f62}
+        </style>
+      </head>
+      <body>
+        <h1>${analysisName}</h1>
+        <p>${patientName} — ${t('historyTitle')}</p>
+        <div class="kpis">
+          <div class="kpi"><small>${t('kpiLast')}</small><b>${last ? fmt(last.value) : '—'} ${unit}</b></div>
+          <div class="kpi"><small>${t('kpiAvg')}</small><b>${sorted.length ? fmt(avg) : '—'} ${unit}</b></div>
+        </div>
+        <table>
+          <thead><tr><th>${t('colDate')}</th><th>${t('colValue')}</th><th>${t('colReference')}</th><th>${t('colInterpretation')}</th></tr></thead>
+          <tbody>${rowsHtml || `<tr><td colspan="4">${t('noResults')}</td></tr>`}</tbody>
+        </table>
+      </body>
+      </html>`);
+    win.document.close();
+    win.focus();
+    win.print();
+  }
+
   return (
     <>
       <div className="pageH">
@@ -76,7 +132,12 @@ export default function ResultsPage() {
                 </button>
               ))}
             </div>
-            <button className="btnB" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <button
+              className="btnB"
+              style={{ display: 'flex', gap: 8, alignItems: 'center' }}
+              onClick={handleDownloadPdf}
+              disabled={sorted.length === 0}
+            >
               <Icon name="dl" />
               {t('downloadPdf')}
             </button>

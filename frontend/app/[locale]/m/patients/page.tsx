@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui/Icon';
+import { Link } from '@/i18n/navigation';
 import { api } from '@/lib/apiClient';
+import { downloadCsv } from '@/lib/csv';
 import type { PatientProfile, Result } from '@/lib/types';
 
 interface PatientOverview {
@@ -44,6 +46,20 @@ export default function DoctorPatientsPage() {
     toReview: patients.filter((p) => p.status === 'ctrl').length,
     new: patients.filter((p) => p.status === 'new').length,
   };
+
+  function handleExport() {
+    downloadCsv(
+      'patients',
+      filtered.map(({ patient, lastResult, status }) => ({
+        patient: `${patient.firstName} ${patient.lastName}`,
+        id: patient.patientCode,
+        diabete: patient.diabetesType === 'type1' ? 'Type 1' : 'Type 2',
+        derniere_glycemie: lastResult ? `${lastResult.value} ${lastResult.unit}` : '',
+        derniere_analyse: lastResult?.sampledAt ?? '',
+        statut: status === 'ctrl' ? t('statusToReview') : t('statusActive'),
+      })),
+    );
+  }
 
   return (
     <>
@@ -96,7 +112,7 @@ export default function DoctorPatientsPage() {
               <Icon name="filter" />
               {t('filter')}
             </button>
-            <button className="btnC" style={{ height: 33 }}>
+            <button className="btnC" style={{ height: 33 }} onClick={handleExport} disabled={filtered.length === 0}>
               <Icon name="export" />
               {t('export')}
             </button>
@@ -149,7 +165,12 @@ export default function DoctorPatientsPage() {
                       <span className={`st ${ctrl ? 'r' : 'ok'}`}>{ctrl ? t('statusToReview') : t('statusActive')}</span>
                     </td>
                     <td style={{ textAlign: 'right' }}>
-                      <button className="bS">{t('note')}</button> <button className="bS d">{t('view')}</button>
+                      <Link className="bS" href={{ pathname: '/m/notes', query: { patientId: patient._id } }}>
+                        {t('note')}
+                      </Link>{' '}
+                      <Link className="bS d" href={{ pathname: '/m/results', query: { patientId: patient._id } }}>
+                        {t('view')}
+                      </Link>
                     </td>
                   </tr>
                 );

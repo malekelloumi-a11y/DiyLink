@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { api } from '@/lib/apiClient';
 import { formatDate, formatDateTime } from '@/lib/dateUtils';
+import { downloadCsv } from '@/lib/csv';
 import type { Complaint, PatientProfile } from '@/lib/types';
 
 type Tab = 'all' | 'open' | 'prog' | 'done';
@@ -75,6 +76,23 @@ export default function AdminComplaintsPage() {
     done: t('statusResolved'),
   };
 
+  function handleExport() {
+    downloadCsv(
+      `reclamations_${tab}`,
+      filtered.map((c) => {
+        const p = c.patientId as PatientProfile;
+        return {
+          numero: c.number,
+          patient: typeof p === 'object' ? `${p.firstName} ${p.lastName}` : '',
+          objet: c.motif,
+          priorite: priorityLabel[c.priority],
+          statut: statusLabel[c.status],
+          date: formatDate(c.createdAt, locale),
+        };
+      }),
+    );
+  }
+
   return (
     <>
       <div className="headD">
@@ -82,7 +100,9 @@ export default function AdminComplaintsPage() {
           <h1>{t('title')}</h1>
           <p>{t('lead')}</p>
         </div>
-        <button className="btnD">{t('export')}</button>
+        <button className="btnD" onClick={handleExport} disabled={filtered.length === 0}>
+          {t('export')}
+        </button>
       </div>
       <div className="statsD">
         <div className="stD">

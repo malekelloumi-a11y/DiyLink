@@ -7,11 +7,13 @@ import type { Lab } from '@/lib/types';
 
 export default function AdminLabsPage() {
   const t = useTranslations('adminLabs');
+  const tc = useTranslations('common');
 
   const [labs, setLabs] = useState<Lab[]>([]);
   const [search, setSearch] = useState('');
   const [showAdd, setShowAdd] = useState(false);
   const [newLab, setNewLab] = useState({ name: '', city: '', address: '' });
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   function refresh() {
     api.get<Lab[]>('/admin/labs', { search }).then(setLabs).catch(() => {});
@@ -96,7 +98,25 @@ export default function AdminLabsPage() {
               <span>{t('linkedPatients')}</span>
               <b>{lab.patientsCount ?? 0}</b>
             </div>
-            <button className="bS2">{t('viewDetail')}</button>
+            {expandedId === lab._id && (
+              <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #ece8db', fontSize: 12, color: '#6b6d5a', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <div>{lab.address}</div>
+                <div>{lab.openingHours}</div>
+                {lab.tags.length > 0 && (
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {lab.tags.map((tag) => (
+                      <span className="chipC" key={tag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {lab.homeSampling && <div>Prélèvement à domicile disponible</div>}
+              </div>
+            )}
+            <button className="bS2" onClick={() => setExpandedId((id) => (id === lab._id ? null : lab._id))}>
+              {expandedId === lab._id ? tc('back') : t('viewDetail')}
+            </button>
           </article>
         ))}
         {labs.length === 0 && <div className="empty" style={{ gridColumn: '1/-1' }}>{t('noLabs')}</div>}
