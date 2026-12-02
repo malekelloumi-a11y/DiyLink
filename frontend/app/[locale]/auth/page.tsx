@@ -8,7 +8,7 @@ import { LangSwitch } from '@/components/ui/LangSwitch';
 import { useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { ApiError } from '@/lib/apiClient';
-import { api, uploadFile } from '@/lib/apiClient';
+import { api } from '@/lib/apiClient';
 import type { Lab } from '@/lib/types';
 
 type Mode = 'login' | 'signup' | 'forgot';
@@ -26,14 +26,14 @@ export default function AuthPage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [justificationFile, setJustificationFile] = useState<File | null>(null);
 
   const [form, setForm] = useState({
-    fullName: '',
+    firstName: '',
+    lastName: '',
     email: '',
     password: '',
     labId: '',
-    licenceNumber: '',
+    analyserName: '',
   });
 
   useEffect(() => {
@@ -66,21 +66,14 @@ export default function AuthPage() {
         return;
       }
       // signup
-      let justificationFileUrl: string | undefined;
-      if (role === 'medecin' && justificationFile) {
-        const uploaded = await uploadFile(justificationFile);
-        justificationFileUrl = uploaded.url;
-      }
-      const [firstName, ...rest] = form.fullName.trim().split(' ');
       await register({
         role,
         email: form.email,
         password: form.password,
-        firstName: firstName || form.fullName,
-        lastName: rest.join(' ') || '-',
-        labId: form.labId,
-        licenceNumber: role === 'medecin' ? form.licenceNumber : undefined,
-        justificationFileUrl,
+        firstName: form.firstName,
+        lastName: form.lastName,
+        labId: role === 'medecin' ? form.labId : undefined,
+        analyserName: role === 'medecin' ? form.analyserName || undefined : undefined,
       });
     } catch (err) {
       if (err instanceof ApiError) setError(err.message);
@@ -136,6 +129,15 @@ export default function AuthPage() {
             <span>{t('feature3Text')}</span>
           </div>
         </div>
+        <div className="feat">
+          <div className="ic">
+            <Icon name="tag" />
+          </div>
+          <div>
+            <strong>{t('feature4Title')}</strong>
+            <span>{t('feature4Text')}</span>
+          </div>
+        </div>
       </div>
       <div className="authR">
         <LangSwitch wrapperClassName="langAuth" buttonClassName="" />
@@ -184,35 +186,34 @@ export default function AuthPage() {
                 </button>
               </div>
 
-              <label className="lbl" htmlFor="fullname">
-                {t('fullName')}
-              </label>
-              <input
-                id="fullname"
-                className="fieldA"
-                value={form.fullName}
-                onChange={(e) => update('fullName', e.target.value)}
-                placeholder={t('fullNamePlaceholder')}
-                required
-              />
-
-              <label className="lbl" htmlFor="labId">
-                {t('lab')}
-              </label>
-              <select
-                id="labId"
-                className="fieldA"
-                value={form.labId}
-                onChange={(e) => update('labId', e.target.value)}
-                required
-              >
-                <option value="">—</option>
-                {labs.map((lab) => (
-                  <option key={lab._id} value={lab._id}>
-                    {lab.name}
-                  </option>
-                ))}
-              </select>
+              <div className="fieldRow">
+                <div>
+                  <label className="lbl" htmlFor="lastname">
+                    {t('lastName')}
+                  </label>
+                  <input
+                    id="lastname"
+                    className="fieldA"
+                    value={form.lastName}
+                    onChange={(e) => update('lastName', e.target.value)}
+                    placeholder={t('lastNamePlaceholder')}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="lbl" htmlFor="firstname">
+                    {t('firstName')}
+                  </label>
+                  <input
+                    id="firstname"
+                    className="fieldA"
+                    value={form.firstName}
+                    onChange={(e) => update('firstName', e.target.value)}
+                    placeholder={t('firstNamePlaceholder')}
+                    required
+                  />
+                </div>
+              </div>
             </>
           )}
 
@@ -230,29 +231,39 @@ export default function AuthPage() {
           />
 
           {mode === 'signup' && role === 'medecin' && (
-            <>
-              <label className="lbl" htmlFor="licence">
-                {t('licenceNumber')}
-              </label>
-              <input
-                id="licence"
-                className="fieldA"
-                value={form.licenceNumber}
-                onChange={(e) => update('licenceNumber', e.target.value)}
-                required
-              />
-              <label className="lbl" htmlFor="justif">
-                {t('justification')}
-              </label>
-              <input
-                id="justif"
-                className="fieldA"
-                type="file"
-                accept=".pdf,.jpg,.jpeg,.png"
-                style={{ paddingTop: 12 }}
-                onChange={(e) => setJustificationFile(e.target.files?.[0] ?? null)}
-              />
-            </>
+            <div className="fieldRow">
+              <div>
+                <label className="lbl" htmlFor="labId">
+                  {t('lab')}
+                </label>
+                <select
+                  id="labId"
+                  className="fieldA"
+                  value={form.labId}
+                  onChange={(e) => update('labId', e.target.value)}
+                  required
+                >
+                  <option value="">—</option>
+                  {labs.map((lab) => (
+                    <option key={lab._id} value={lab._id}>
+                      {lab.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="lbl" htmlFor="analyseur">
+                  {t('analyserName')}
+                </label>
+                <input
+                  id="analyseur"
+                  className="fieldA"
+                  value={form.analyserName}
+                  onChange={(e) => update('analyserName', e.target.value)}
+                  placeholder={t('analyserNamePlaceholder')}
+                />
+              </div>
+            </div>
           )}
 
           {mode !== 'forgot' && (
@@ -285,6 +296,8 @@ export default function AuthPage() {
           <button className="cta" disabled={submitting}>
             {ctaLabel}
           </button>
+
+          {mode === 'signup' && <p className="legal">{t('legal')}</p>}
 
           {mode === 'forgot' && (
             <button

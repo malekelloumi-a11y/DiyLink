@@ -5,7 +5,7 @@ import { badRequest } from '../utils/httpError';
 
 const router: Router = Router();
 
-// POST /api/uploads — justificatif médecin, ordonnance, pièce jointe réclamation/résultat
+// POST /api/uploads — ordonnance, pièce jointe réclamation/résultat
 router.post('/', authenticate, upload.single('file'), (req, res, next) => {
   if (!req.file) {
     next(badRequest('Aucun fichier reçu.'));

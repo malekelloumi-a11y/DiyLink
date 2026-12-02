@@ -1,12 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { PublicShell } from '@/components/layout/PublicShell';
+import { PatientShell } from '@/components/layout/PatientShell';
 import { Icon } from '@/components/ui/Icon';
+import { ResultsChart } from '@/components/results/ResultsChart';
 import { api } from '@/lib/apiClient';
-import type { AnalysisType, Lab } from '@/lib/types';
+import { formatDate, formatNumber } from '@/lib/dateUtils';
+import { useAuth } from '@/lib/auth-context';
+import type { AnalysisType, Appointment, DoctorProfile, Lab, Note, Result } from '@/lib/types';
 
 const ANALYSIS_ICONS: Record<string, string> = {
   gaj: 'drop',
@@ -18,7 +22,7 @@ const ANALYSIS_ICONS: Record<string, string> = {
 
 const HOME_ANALYSIS_CODES = ['gaj', 'hba1c', 'hgpo', 'lipid'];
 
-export default function HomePage() {
+function VisitorHome() {
   const t = useTranslations('home');
   const [labs, setLabs] = useState<Lab[]>([]);
   const [analysisTypes, setAnalysisTypes] = useState<AnalysisType[]>([]);
@@ -261,4 +265,230 @@ export default function HomePage() {
       </div>
     </PublicShell>
   );
+}
+
+function PatientHome() {
+  const t = useTranslations('patientHome');
+  const tc = useTranslations('common');
+  const locale = useLocale();
+  const { user } = useAuth();
+
+  const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const [gaj, setGaj] = useState<Result[]>([]);
+  const [hba1c, setHba1c] = useState<Result[]>([]);
+  const [notes, setNotes] = useState<Note[]>([]);
+
+  useEffect(() => {
+    api.get<Appointment[]>('/appointments/me').then(setAppointments).catch(() => {});
+    api.get<Result[]>('/results/me', { type: 'gaj' }).then(setGaj).catch(() => {});
+    api.get<Result[]>('/results/me', { type: 'hba1c' }).then(setHba1c).catch(() => {});
+    api.get<Note[]>('/notes/me').then(setNotes).catch(() => {});
+  }, []);
+
+  const firstName = user?.profile && 'firstName' in user.profile ? user.profile.firstName : '';
+
+  const nextAppointment = [...appointments]
+    .filter((a) => a.status === 'pending' || a.status === 'confirmed')
+    .sort(
+      (a, b) =>
+        new Date(a.confirmedDate ?? a.requestedDate).getTime() -
+        new Date(b.confirmedDate ?? b.requestedDate).getTime(),
+    )[0];
+  const nextLab = nextAppointment && typeof nextAppointment.labId === 'object' ? nextAppointment.labId : null;
+  const nextType =
+    nextAppointment && typeof nextAppointment.analysisTypeId === 'object' ? nextAppointment.analysisTypeId : null;
+
+  const sortedGaj = [...gaj].sort((a, b) => new Date(a.sampledAt).getTime() - new Date(b.sampledAt).getTime());
+  const lastGaj = sortedGaj[sortedGaj.length - 1];
+  const gajDelta = sortedGaj.length > 1 ? lastGaj.value - sortedGaj[sortedGaj.length - 2].value : 0;
+
+  const sortedHba1c = [...hba1c].sort((a, b) => new Date(a.sampledAt).getTime() - new Date(b.sampledAt).getTime());
+  const lastHba1c = sortedHba1c[sortedHba1c.length - 1];
+
+  const recent = [...gaj, ...hba1c]
+    .sort((a, b) => new Date(b.sampledAt).getTime() - new Date(a.sampledAt).getTime())
+    .slice(0, 3);
+
+  const latestNote = notes[0];
+  const doctorName = (note: Note) => {
+    const doc = note.doctorId as DoctorProfile;
+    return typeof doc === 'object' ? `${doc.firstName} ${doc.lastName}` : '';
+  };
+  const doctorInitials = (note: Note) => {
+    const doc = note.doctorId as DoctorProfile;
+    if (typeof doc !== 'object') return '—';
+    return `${doc.firstName[0]}${doc.lastName[0]}`.toUpperCase();
+  };
+
+  function fmt(v: number, decimals: number) {
+    return formatNumber(v, locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+
+  return (
+    <PatientShell>
+      <div className="pHead">
+        <div>
+          <h1 style={{ margin: 0, fontSize: 28, fontWeight: 800, color: 'var(--olive)' }}>
+            {t('greeting', { name: firstName })}
+          </h1>
+          <p style={{ margin: '4px 0 0', color: 'var(--muted2)', fontSize: 15 }}>{t('lead')}</p>
+        </div>
+        <Link className="btnB pri" href="/appointment" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Icon name="cal" />
+          {t('bookCta')}
+        </Link>
+      </div>
+
+      <div className="phRow">
+        <div className="pCard olive">
+          <div className="pCardHead">
+            <span className="pLabel">{t('nextAppointment')}</span>
+            {nextType && nextType.fastingHours > 0 && (
+              <span className="tag p">{t('fastingBadge', { hours: nextType.fastingHours })}</span>
+            )}
+          </div>
+          <div className="pBig" style={{ fontSize: 24 }}>
+            {nextAppointment
+              ? formatDate(nextAppointment.confirmedDate ?? nextAppointment.requestedDate, locale)
+              : t('noAppointment')}
+          </div>
+          <div className="pMeta">
+            {nextType?.name ?? ''} {nextLab ? `· ${nextLab.name}` : ''}
+          </div>
+          <div className="pActions">
+            <Link className="pillPale" href="/appointment">
+              {t('viewDetail')}
+            </Link>
+          </div>
+        </div>
+        <div className="pCard">
+          <div className="pCardHead">
+            <span className="pLabel">{t('lastGaj')}</span>
+            {lastGaj && (
+              <span className={`tag ${lastGaj.interpretation === 'in_range' ? 'g' : 'p'}`}>
+                {lastGaj.interpretation === 'in_range' ? tc('normal') : tc('toWatch')}
+              </span>
+            )}
+          </div>
+          <div className="pBig">
+            {lastGaj ? fmt(lastGaj.value, 2) : '—'} <small>{lastGaj?.unit ?? ''}</small>
+          </div>
+          <div className="pMeta">{lastGaj ? t('resultDate', { date: formatDate(lastGaj.sampledAt, locale) }) : t('noResults')}</div>
+          {lastGaj && sortedGaj.length > 1 && (
+            <div className="pTrend">
+              {gajDelta <= 0 ? '▼' : '▲'} {fmt(Math.abs(gajDelta), 2)} {t('sinceLast')}
+            </div>
+          )}
+        </div>
+        <div className="pCard">
+          <div className="pCardHead">
+            <span className="pLabel">{t('lastHba1c')}</span>
+            {lastHba1c && (
+              <span className={`tag ${lastHba1c.interpretation === 'in_range' ? 'g' : 'p'}`}>
+                {lastHba1c.interpretation === 'in_range' ? tc('normal') : tc('toWatch')}
+              </span>
+            )}
+          </div>
+          <div className="pBig">
+            {lastHba1c ? fmt(lastHba1c.value, 1) : '—'} <small>{lastHba1c?.unit ?? ''}</small>
+          </div>
+          <div className="pMeta">{lastHba1c ? t('resultDate', { date: formatDate(lastHba1c.sampledAt, locale) }) : t('noResults')}</div>
+        </div>
+      </div>
+
+      <div className="phRow">
+        <div className="pCard chart">
+          <div className="pCardHead">
+            <span style={{ fontSize: 16, fontWeight: 800 }}>{t('chartTitle')}</span>
+            <span className="pLabel">{t('chartSub')}</span>
+          </div>
+          {sortedGaj.length > 0 && (
+            <ResultsChart
+              points={sortedGaj.map((r) => ({ label: r.sampledAt, value: r.value }))}
+              referenceMin={sortedGaj[0].referenceMin}
+              referenceMax={sortedGaj[0].referenceMax}
+              ariaLabel={t('chartTitle')}
+            />
+          )}
+        </div>
+        <div className="pCard">
+          <div className="pCardHead">
+            <span style={{ fontSize: 16, fontWeight: 800 }}>{t('noteTitle')}</span>
+          </div>
+          {latestNote ? (
+            <>
+              <div className="person">
+                <span className="ini ol">{doctorInitials(latestNote)}</span>
+                <div>
+                  <b>{doctorName(latestNote)}</b>
+                  <small>{formatDate(latestNote.createdAt, locale)}</small>
+                </div>
+              </div>
+              <p className="noteText">{latestNote.message}</p>
+              <Link className="linkO" href="/notes">
+                {t('seeAllNotes')}
+              </Link>
+            </>
+          ) : (
+            <p className="muted">{t('noNotes')}</p>
+          )}
+        </div>
+      </div>
+
+      <section className="hist">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '18px 24px 0' }}>
+          <h2 style={{ padding: 0 }}>{t('recentResults')}</h2>
+          <Link className="linkO" href="/results">
+            {t('seeAllResults')}
+          </Link>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>{t('colDate')}</th>
+              <th>{t('colAnalysis')}</th>
+              <th>{t('colValue')}</th>
+              <th>{t('colStatus')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {recent.map((r) => (
+              <tr key={r._id}>
+                <td>{formatDate(r.sampledAt, locale)}</td>
+                <td>{r.unit === '%' ? t('lastHba1c') : t('lastGaj')}</td>
+                <td>{fmt(r.value, r.unit === '%' ? 1 : 2)} {r.unit}</td>
+                <td>
+                  <span className={`tag ${r.interpretation === 'in_range' ? 'g' : 'p'}`}>
+                    {r.interpretation === 'in_range' ? tc('normal') : tc('toWatch')}
+                  </span>
+                </td>
+              </tr>
+            ))}
+            {recent.length === 0 && (
+              <tr>
+                <td colSpan={4} className="muted">
+                  {t('noResults')}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </section>
+    </PatientShell>
+  );
+}
+
+export default function HomePage() {
+  const { user, loading } = useAuth();
+  const tc = useTranslations('common');
+
+  if (loading) {
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
+        <span style={{ color: 'var(--muted)' }}>{tc('loading')}</span>
+      </div>
+    );
+  }
+
+  return user?.role === 'patient' ? <PatientHome /> : <VisitorHome />;
 }

@@ -22,6 +22,13 @@ router.post(
     const analysisType = await AnalysisType.findById(req.body.analysisTypeId);
     if (!analysisType) throw badRequest('Analyse introuvable.');
 
+    // Le patient ne choisit plus de laboratoire à l'inscription (maquette du 2026-12-02) :
+    // on le rattache à son premier laboratoire lors de sa première demande de RDV.
+    if (!patient.labId) {
+      patient.labId = req.body.labId;
+      await patient.save();
+    }
+
     const appointment = await Appointment.create({
       patientId: patient.id,
       labId: req.body.labId,

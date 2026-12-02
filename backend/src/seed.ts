@@ -95,14 +95,14 @@ async function main() {
     firstName: 'Rania',
     lastName: 'Trabelsi',
     labId: labByName('Laboratoire Les Jasmins').id,
-    licenceNumber: 'M3B04',
+    analyserName: 'Cobas 8000',
     validationStatus: 'validated',
     validatedAt: new Date(),
   });
 
-  for (const [first, last, email, licence] of [
-    ['Hatem', 'Bouzid', 'Hatem25.bouzid@gmail.com', 'M0J02'],
-    ['Salma', 'Karoui', 'KarouiSalmaa@gmail.com', 'M1C05'],
+  for (const [first, last, email] of [
+    ['Hatem', 'Bouzid', 'Hatem25.bouzid@gmail.com'],
+    ['Salma', 'Karoui', 'KarouiSalmaa@gmail.com'],
   ] as const) {
     const user = await User.create({
       email,
@@ -115,7 +115,6 @@ async function main() {
       firstName: first,
       lastName: last,
       labId: labByName('Laboratoire Bizerta Santé').id,
-      licenceNumber: licence,
       validationStatus: 'pending',
     });
   }

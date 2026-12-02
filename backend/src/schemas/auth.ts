@@ -6,9 +6,8 @@ export const registerSchema = z.object({
   password: z.string().min(6),
   firstName: z.string().min(1),
   lastName: z.string().min(1),
-  labId: z.string().min(1),
-  licenceNumber: z.string().optional(),
-  justificationFileUrl: z.string().optional(),
+  labId: z.string().min(1).optional(),
+  analyserName: z.string().optional(),
   locale: z.enum(['fr', 'ar', 'en', 'de']).optional(),
 });
 

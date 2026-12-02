@@ -7,8 +7,7 @@ export interface DoctorProfileDoc {
   firstName: string;
   lastName: string;
   labId: Types.ObjectId;
-  licenceNumber: string;
-  justificationFileUrl?: string;
+  analyserName?: string;
   validationStatus: DoctorValidationStatus;
   validatedBy?: Types.ObjectId;
   validatedAt?: Date;
@@ -22,8 +21,7 @@ const doctorProfileSchema = new Schema<DoctorProfileDoc>(
     firstName: { type: String, required: true },
     lastName: { type: String, required: true },
     labId: { type: Schema.Types.ObjectId, ref: 'Lab', required: true },
-    licenceNumber: { type: String, required: true },
-    justificationFileUrl: { type: String },
+    analyserName: { type: String },
     validationStatus: {
       type: String,
       enum: ['pending', 'validated', 'rejected'],

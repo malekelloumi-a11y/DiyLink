@@ -63,8 +63,7 @@ export interface DoctorProfile {
   firstName: string;
   lastName: string;
   labId: Lab | string;
-  licenceNumber: string;
-  justificationFileUrl?: string;
+  analyserName?: string;
   validationStatus: DoctorValidationStatus;
   validatedAt?: string;
 }

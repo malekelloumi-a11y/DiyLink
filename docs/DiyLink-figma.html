@@ -94,6 +94,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .cta{width:100%;height:52px;margin-top:20px;border:0;border-radius:11px;background:var(--orange-deep);color:#fff;font-size:16px;font-weight:700}
 .privacy{width:460px;margin-top:26px;background:var(--pale);border-radius:14px;padding:13px 20px;display:flex;gap:12px;color:#3e4329;font-size:13px;line-height:19px}
 .privacy svg{width:18px;height:18px;margin-top:1px}
+.fieldRow{display:flex;gap:12px;margin-top:18px}
+.fieldRow .fieldA{margin-top:8px}
+.legal{width:100%;margin:14px 0 0;font-size:12px;line-height:17px;color:var(--muted3);text-align:center}
 .hidden{display:none!important}
 
 /* Accueil */
@@ -140,6 +143,33 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .offer{display:flex;flex-direction:column;gap:10px;text-align:center}
 .offer .pct{height:58px;border:1px dashed var(--olive);border-radius:12px;background:#fff;color:var(--orange);font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .offer small{font-size:11px;line-height:15px;color:#7a8060}
+
+/* La glycémie (visiteur + patient) */
+.scaleRow{display:flex;gap:4px}
+.scaleSeg{flex:1;border-radius:10px;padding:12px 10px;display:flex;flex-direction:column;gap:4px}
+.scaleSeg b{font-size:15px;font-weight:800}
+.scaleSeg span{font-size:12px;font-weight:600}
+.scaleSeg.low{background:var(--chip);color:var(--chip-text)}
+.scaleSeg.ok{background:var(--pale);color:var(--olive)}
+.scaleSeg.warn{background:var(--orange-bg);color:var(--orange-text)}
+.scaleSeg.high{background:var(--orange);color:#fff}
+.gCardOlive{background:var(--olive);border-radius:14px;color:#fff;padding:24px;display:flex;flex-direction:column;gap:4px}
+.gTests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gTest{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.gWhen{display:flex;align-items:center;gap:24px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+.gChips{display:flex;flex-wrap:wrap;gap:8px}
+.gChips span{font-size:13px;font-weight:600;color:var(--olive);background:#f5f7ec;border:1px solid var(--pale);padding:6px 12px;border-radius:999px}
+.adMini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.adCard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.adImgSm{position:relative;height:96px;border:2px dashed var(--olive);border-radius:10px;background:#f5f7ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--olive)}
+.adImgSm span{font-size:10px;font-weight:600}
+.adPromo{position:absolute;top:8px;right:8px;font-size:12px;font-weight:800;color:#fff;background:var(--orange);padding:3px 8px;border-radius:999px}
+.adCat{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+.adCard b{font-size:15px;line-height:19px;font-weight:800;color:var(--olive)}
+.adLine{font-size:12px;color:#5c5f50}
+.mine{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--olive);background:#f5f7ec;border-radius:8px;padding:8px 12px}
+.mine b{font-weight:800}
+.mineDot{width:10px;height:10px;border-radius:5px;background:var(--olive);flex:none}
 
 /* Rendez-vous */
 .rdvHead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
@@ -201,13 +231,19 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .sumBtns .no{width:95px;background:none;border:1px solid var(--pale);color:#fff;font-weight:600}
 
 /* ---------- Style B : notes, profil, réclamations, résultats ---------- */
-.sideB{width:240px;flex:none;background:var(--olive2);padding:24px;display:flex;flex-direction:column;gap:8px}
-.sideB .logo{margin-bottom:28px}
-.navB{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:var(--pale-text);font-size:15px;font-weight:500}
-.navB.on{background:#fff;color:var(--olive2);font-weight:600}
-.labBox{margin-top:auto;background:var(--olive-deep);border-radius:12px;padding:14px}
-.labBox small{display:block;color:var(--pale-muted);font-size:12px}
-.labBox b{display:block;color:#fff;font-size:14px;font-weight:600;margin-top:2px}
+.sideB{width:240px;flex:none;background:var(--olive);padding:24px 16px;display:flex;flex-direction:column}
+.sideB .brand{display:flex;gap:8px;align-items:flex-start;padding:0 8px}
+.sideB .brand b{display:block;color:#fff;font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:25px}
+.sideB .brand b span{color:#df6630}
+.sideB .brand small{display:block;color:#e7eccb;opacity:.85;font-size:10.5px;margin-top:2px}
+.sideB hr{border:0;height:1px;background:rgba(231,236,203,.18);margin:20px 0 18px}
+.sideB nav{display:flex;flex-direction:column;gap:6px}
+.navB{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-radius:10px;color:#e7eccb;font-size:13px;font-weight:500}
+.navB svg{width:18px;height:18px}
+.navB.on{background:#fff;color:#1f2214;font-weight:700}
+.labBox{margin-top:auto;background:rgba(0,0,0,.14);border-radius:10px;padding:11px 14px}
+.labBox small{display:block;color:#e7eccb;opacity:.8;font-size:10.5px}
+.labBox b{display:block;color:#fff;font-size:13px;margin-top:2px}
 .mainB{flex:1;min-width:0;background:#f6f5ef;padding:10px 28px 28px;display:flex;flex-direction:column;gap:24px;color:var(--ink2)}
 .topB{height:64px;background:#fff;border-bottom:1px solid var(--line);border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
 .topB .l,.topB .r{display:flex;align-items:center;gap:16px}
@@ -280,6 +316,27 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .hist th{text-align:left;font-size:12px;font-weight:500;color:var(--muted2);padding:12px 24px 12px 0;border-top:1px solid var(--line2)}
 .hist td{padding:9px 24px 9px 0;border-top:1px solid var(--line2)}
 .hist th:first-child,.hist td:first-child{padding-left:24px}
+
+/* Accueil patient */
+.pHead{display:flex;justify-content:space-between;align-items:center}
+.phRow{display:flex;gap:20px;align-items:stretch}
+.pCard{flex:1;background:#fff;border:1px solid var(--line2);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.pCard.olive{background:var(--olive);border-color:var(--olive);color:#fff}
+.pCardHead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pLabel{font-size:13px;font-weight:600;color:var(--muted2)}
+.pCard.olive .pLabel{color:var(--pale)}
+.pBig{font-size:30px;line-height:36px;font-weight:800;color:var(--ink2)}
+.pBig small{font-size:15px;font-weight:600;color:var(--muted2)}
+.pCard.olive .pBig{font-size:24px;color:#fff}
+.pMeta{font-size:13px;color:var(--muted2)}
+.pCard.olive .pMeta{color:var(--pale)}
+.pTrend{font-size:12px;font-weight:600;color:var(--olive);background:#f5f7ec;border-radius:8px;padding:6px 10px;align-self:flex-start}
+.pActions{display:flex;gap:8px;margin-top:4px}
+.pillPale{height:36px;padding:0 16px;border-radius:999px;background:var(--pale);color:var(--olive);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pillLine{height:36px;padding:0 16px;border-radius:999px;border:1.5px solid var(--pale);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.pCard.chart{flex:none;width:648px}
+.noteText{margin:0;font-size:14px;line-height:21px;color:#4a4d3e;background:#f5f7ec;border-left:3px solid var(--olive);border-radius:0 10px 10px 0;padding:12px 14px}
+
 /* ---------- Style C : espace médecin biologiste ---------- */
 .fC{font-family:'Plus Jakarta Sans',sans-serif;color:#1f2214}
 .sideC{width:240px;flex:none;background:#515739;padding:24px 16px;display:flex;flex-direction:column}
@@ -377,12 +434,15 @@ select.inC{height:38px;padding:0 10px}
 /* ---------- Style D : administration ---------- */
 .fD{font-family:Inter,sans-serif;color:#26281a}
 .sideD{width:240px;flex:none;background:#4b5027;padding:22px 16px 26px;display:flex;flex-direction:column}
-.sideD .logo{padding:0 12px;margin-bottom:34px}
-.navD{display:flex;align-items:center;gap:12px;height:38px;padding:0 14px;border-radius:10px;color:#e4e6cf;font-size:13px;margin-bottom:6px}
+.sideD .brand{display:flex;gap:8px;align-items:flex-start;padding:0 8px}
+.sideD .brand b{display:block;color:#fff;font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:25px}
+.sideD .brand b span{color:#df6630}
+.sideD .brand small{display:block;color:#cfd3b2;opacity:.85;font-size:10.5px;margin-top:2px}
+.sideD hr{border:0;height:1px;background:rgba(207,211,178,.18);margin:20px 0 18px}
+.sideD nav{display:flex;flex-direction:column;gap:6px}
+.navD{display:flex;align-items:center;gap:12px;height:38px;padding:0 14px;border-radius:10px;color:#e4e6cf;font-size:13px}
 .navD svg{width:16px;height:16px}
 .navD.on{background:#fff;color:#26281a;font-weight:600}
-.spaceD{margin-top:auto;background:#3d411f;border-radius:10px;padding:11px 14px}
-.spaceD small{display:block;color:#b9bc9b;font-size:10px}.spaceD b{display:block;color:#fff;font-size:12px;margin-top:3px}
 .mainD{flex:1;min-width:0;background:#f5f2ea;padding:20px 22px 28px;display:flex;flex-direction:column;gap:18px}
 .topD{height:54px;background:#fff;border:1px solid #ece8db;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
 .topD .l,.topD .r{display:flex;align-items:center;gap:10px}
@@ -470,6 +530,8 @@ select.inC{height:38px;padding:0 10px}
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8.5 6 11a6 6 0 0 1-12 0c0-2.5 2-6 6-11z"/></symbol>
+    <symbol id="i-glyc" viewBox="0 0 24 24"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/><path d="M8.5 14.5h2l1-2 1.5 4 1-2h1.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></symbol>
     <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></symbol>
     <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
@@ -494,8 +556,8 @@ select.inC{height:38px;padding:0 10px}
 </svg>
 
 <nav class="toc" aria-label="Écrans"><strong>DiyLink</strong>
-  <a href="#auth">Authentification</a><a href="#accueil">Accueil</a><a href="#rdv">Rendez-vous</a>
-  <a href="#resultats">Résultats &amp; suivi</a><a href="#notes">Notes du médecin</a><a href="#profil">Profil santé</a><a href="#reclamations">Réclamations</a>
+  <a href="#auth">Authentification</a><a href="#accueil">Accueil</a><a href="#glycemie">La glycémie</a><a href="#rdv">Rendez-vous</a>
+  <a href="#accueilPatient">Patient · Accueil</a><a href="#glycemiePatient">Patient · La glycémie</a><a href="#resultats">Résultats &amp; suivi</a><a href="#notes">Notes du médecin</a><a href="#profil">Profil santé</a><a href="#reclamations">Réclamations</a>
   <span style="color:#dce4b8;opacity:.5">|</span><a href="#m-rdv">Médecin · Demandes</a><a href="#m-saisie">Médecin · Saisie</a><a href="#m-notes">Médecin · Notes</a><a href="#m-patients">Médecin · Patients</a>
   <span style="color:#dce4b8;opacity:.5">|</span><a href="#a-validation">Admin · Validation médecin</a><a href="#a-reclamations">Admin · Réclamations</a><a href="#a-patients">Admin · Comptes patients</a><a href="#a-labs">Admin · Laboratoires</a>
 </nav>
@@ -513,6 +575,7 @@ select.inC{height:38px;padding:0 10px}
     <div class="feat"><div class="ic"><svg class="i"><use href="#i-cal"/></svg></div><div><strong>Rendez-vous en ligne</strong><span>Demandez un bilan, le laboratoire vous répond avec un horaire.</span></div></div>
     <div class="feat"><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div><div><strong>Courbe sur 3 mois</strong><span>Visualisez l'évolution de vos valeurs et les plages de référence.</span></div></div>
     <div class="feat"><div class="ic"><svg class="i"><use href="#i-file"/></svg></div><div><strong>Notes de votre médecin</strong><span>Recevez les conseils du médecin biologiste avec vos résultats.</span></div></div>
+    <div class="feat"><div class="ic"><svg class="i"><use href="#i-tag"/></svg></div><div><strong>Produits recommandés</strong><span>Découvrez des compléments alimentaires sélectionnés pour votre suivi.</span></div></div>
     <svg viewBox="0 0 530 80" style="width:530px;height:80px;margin-top:auto" aria-hidden="true">
       <rect x="0" y="36" width="512" height="34" rx="3" fill="#626848"/>
       <polyline points="2,8 90,20 178,14 266,32 354,28 442,38 508,36" fill="none" stroke="#DF6630" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -530,19 +593,23 @@ select.inC{height:38px;padding:0 10px}
         <button type="button" class="role on" data-role="patient"><svg class="i"><use href="#i-user"/></svg>Patient</button>
         <button type="button" class="role" data-role="medecin"><svg class="i"><use href="#i-flask"/></svg>Médecin<br>biologiste</button>
       </div>
-      <div class="signupOnly hidden">
-        <label class="lbl" for="fullname">Nom complet</label>
-        <input id="fullname" class="fieldA" type="text" placeholder="Prénom et nom">
+      <div class="signupOnly hidden fieldRow">
+        <div><label class="lbl" for="lastname">Nom</label><input id="lastname" class="fieldA" type="text" placeholder="Votre nom"></div>
+        <div><label class="lbl" for="firstname">Prénom</label><input id="firstname" class="fieldA" type="text" placeholder="Votre prénom"></div>
       </div>
       <label class="lbl" for="mail">Adresse e-mail</label>
       <input id="mail" class="fieldA" type="email" placeholder="nom@exemple.com">
-      <div class="signupOnly medOnly hidden">
-        <label class="lbl" for="justif">Justificatif professionnel</label>
-        <input id="justif" class="fieldA" type="file" style="padding-top:12px">
+      <div class="signupOnly medOnly hidden fieldRow">
+        <div>
+          <label class="lbl" for="labId">Nom du laboratoire</label>
+          <select id="labId" class="fieldA"><option value="">Choisir un laboratoire</option><option>Labo El Amal</option><option>Laboratoire Les Oliviers</option><option>BioAnalyse Centre</option></select>
+        </div>
+        <div><label class="lbl" for="analyseur">Nom de l'analyseur</label><input id="analyseur" class="fieldA" type="text" placeholder="Facultatif"></div>
       </div>
       <div class="pwdRow"><label class="lbl" for="pwd">Mot de passe</label><a href="#" class="loginOnly">Mot de passe oublié ?</a></div>
       <input id="pwd" class="fieldA" type="password" value="motdepasse">
       <button class="cta" id="authCta">Se connecter</button>
+      <p class="legal signupOnly hidden">En créant un compte, vous acceptez les conditions d'utilisation et la politique de confidentialité.</p>
     </form>
     <div class="privacy"><svg class="i"><use href="#i-lock"/></svg><span>Vos résultats et les notes de votre médecin sont strictement confidentiels : vous seul et votre laboratoire y avez accès.</span></div>
   </div>
@@ -559,6 +626,7 @@ select.inC{height:38px;padding:0 10px}
     <nav aria-label="Menu visiteur">
       <a class="navA" href="#auth"><svg class="i"><use href="#i-lock"/></svg>Authentification</a>
       <a class="navA on" href="#accueil" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
+      <a class="navA" href="#glycemie"><svg class="i"><use href="#i-glyc"/></svg>La glycémie</a>
       <a class="navA" href="#rdv"><svg class="i"><use href="#i-cal"/></svg>Rendez-vous</a>
     </nav>
   </aside>
@@ -666,6 +734,7 @@ select.inC{height:38px;padding:0 10px}
     <nav aria-label="Menu visiteur">
       <a class="navA" href="#auth"><svg class="i"><use href="#i-lock"/></svg>Authentification</a>
       <a class="navA" href="#accueil"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
+      <a class="navA" href="#glycemie"><svg class="i"><use href="#i-glyc"/></svg>La glycémie</a>
       <a class="navA on" href="#rdv" aria-current="page"><svg class="i"><use href="#i-cal"/></svg>Rendez-vous</a>
     </nav>
   </aside>
@@ -741,16 +810,106 @@ select.inC{height:38px;padding:0 10px}
 </div>
 </section>
 
+<!-- ===================== LA GLYCÉMIE (VISITEUR) ===================== -->
+<section class="screen" id="glycemie"><h2>Page la glycémie (visiteur)</h2>
+<div class="frame">
+  <aside class="sideA">
+    <div class="logo"><svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1c6 7.5 11 13 11 18.5A11 11 0 0 1 1 19.5C1 14 6 8.5 12 1z" fill="#DF6630"/><path d="M5 19.5h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diy<span class="k">Link</span></span></div>
+    <span class="welcome">Bienvenue</span>
+    <hr>
+    <nav aria-label="Menu visiteur">
+      <a class="navA" href="#auth"><svg class="i"><use href="#i-lock"/></svg>Authentification</a>
+      <a class="navA" href="#accueil"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
+      <a class="navA on" href="#glycemie" aria-current="page"><svg class="i"><use href="#i-glyc"/></svg>La glycémie</a>
+      <a class="navA" href="#rdv"><svg class="i"><use href="#i-cal"/></svg>Rendez-vous</a>
+    </nav>
+  </aside>
+  <div class="mainA">
+    <header class="topA">
+      <div class="langA" role="group" aria-label="Langue"><svg class="i"><use href="#i-globe"/></svg><button class="on">Français</button><button class="ar">العربية</button><button>English</button></div>
+      <div style="display:flex;align-items:center;gap:20px">
+        <a href="#" style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px"><svg class="i"><use href="#i-help"/></svg>Aide</a>
+        <span style="width:1px;height:28px;background:var(--line)"></span>
+        <a class="btnA" href="#auth" style="background:var(--olive);color:#fff;padding:0 22px"><svg class="i"><use href="#i-user"/></svg>Se connecter</a>
+      </div>
+    </header>
+    <div class="contentA">
+      <span class="pill">Comprendre la glycémie</span>
+      <h1 class="h2A" style="font-size:32px;line-height:38px">La glycémie, c'est quoi ?</h1>
+      <p style="margin:0;max-width:760px;color:#4a4d3e;font-size:15px;line-height:24px">La glycémie est le taux de sucre (glucose) dans le sang. Le glucose est la principale source d'énergie du corps : son niveau monte après un repas, puis l'insuline le fait redescendre. Quand ce mécanisme se dérègle, la glycémie reste trop élevée, c'est le diabète.</p>
+
+      <div style="display:flex;gap:20px;align-items:stretch">
+        <div class="cardA" style="flex:1;padding:24px;display:flex;flex-direction:column;gap:14px">
+          <h2 class="h2A" style="font-size:18px">Les valeurs à connaître</h2>
+          <span style="font-size:13px;color:var(--muted);margin-top:-8px">Glycémie à jeun, en g/L</span>
+          <div class="scaleRow">
+            <div class="scaleSeg low"><b>&lt; 0,70</b><span>Hypoglycémie</span></div>
+            <div class="scaleSeg ok"><b>0,70 – 1,10</b><span>Normale</span></div>
+            <div class="scaleSeg warn"><b>1,10 – 1,25</b><span>À surveiller</span></div>
+            <div class="scaleSeg high"><b>≥ 1,26</b><span>Diabète*</span></div>
+          </div>
+          <p style="margin:0;font-size:12px;line-height:18px;color:var(--muted)">* Le diagnostic de diabète est confirmé par deux mesures à jeun ≥ 1,26 g/L ou une HbA1c ≥ 6,5 %.</p>
+        </div>
+        <div class="gCardOlive" style="flex:none;width:400px">
+          <h2 style="margin:0;font-size:18px;font-weight:800">Pourquoi la surveiller ?</h2>
+          <div class="chk"><i><svg class="i"><use href="#i-check"/></svg></i>Le diabète de type 2 reste souvent silencieux pendant des années.</div>
+          <div class="chk"><i><svg class="i"><use href="#i-check"/></svg></i>Un dépistage précoce permet d'agir par l'alimentation et l'activité physique.</div>
+          <div class="chk"><i><svg class="i"><use href="#i-check"/></svg></i>Un suivi régulier limite les complications (yeux, reins, cœur, nerfs).</div>
+        </div>
+      </div>
+
+      <section style="display:flex;flex-direction:column;gap:14px">
+        <h2 class="h2A">Les 3 analyses du suivi</h2>
+        <div class="gTests">
+          <div class="gTest"><div class="rowHead"><strong>Glycémie à jeun</strong><span class="chip">À jeun 8 à 12 h</span></div><p style="margin:0;font-size:13px;line-height:19px;color:var(--muted)">Mesure le taux de sucre au moment de la prise de sang. C'est l'examen de dépistage de base.</p></div>
+          <div class="gTest"><div class="rowHead"><strong>HbA1c</strong><span class="chip">Sans jeûne</span></div><p style="margin:0;font-size:13px;line-height:19px;color:var(--muted)">Reflète la moyenne de la glycémie sur les 2 à 3 derniers mois. Normale en dessous de 5,7 %.</p></div>
+          <div class="gTest"><div class="rowHead"><strong>HGPO (75 g)</strong><span class="chip o">2 h sur place</span></div><p style="margin:0;font-size:13px;line-height:19px;color:var(--muted)">Mesure la réponse au sucre après une boisson sucrée. Utilisée pour le diabète gestationnel, entre 24 et 28 SA.</p></div>
+        </div>
+      </section>
+
+      <div class="gWhen">
+        <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+          <h2 class="h2A" style="font-size:18px">Quand faire un contrôle ?</h2>
+          <div class="gChips">
+            <span>Soif intense</span><span>Envie fréquente d'uriner</span><span>Fatigue inhabituelle</span><span>Perte de poids inexpliquée</span>
+            <span>Diabète dans la famille</span><span>Surpoids</span><span>Grossesse</span><span>Plus de 45 ans</span>
+          </div>
+        </div>
+        <a class="btnA" href="#rdv" style="background:var(--orange);color:#fff">Prendre rendez-vous</a>
+      </div>
+
+      <section style="display:flex;flex-direction:column;gap:14px">
+        <h2 class="h2A">Produits recommandés</h2>
+        <div class="adMini">
+          <div class="adCard"><div class="adImgSm"><svg class="i"><use href="#i-img"/></svg><span>Image du produit</span><span class="adPromo">−15 %</span></div><span class="adCat">Complément alimentaire</span><b>VitaGluco+</b><span class="adLine">Chrome et cannelle, 60 gélules.</span><a class="btnA" href="#" style="background:var(--olive);color:#fff;height:34px;font-size:13px;justify-content:center">Découvrir</a></div>
+          <div class="adCard"><div class="adImgSm"><svg class="i"><use href="#i-img"/></svg><span>Image du produit</span></div><span class="adCat">Lecteur de glycémie</span><b>GlucoCheck Mini</b><span class="adLine">Résultat en 5 secondes.</span><a class="btnA" href="#" style="background:var(--olive);color:#fff;height:34px;font-size:13px;justify-content:center">Découvrir</a></div>
+          <div class="adCard"><div class="adImgSm"><svg class="i"><use href="#i-img"/></svg><span>Image du produit</span><span class="adPromo">−10 %</span></div><span class="adCat">Bandelettes</span><b>Bandelettes x50</b><span class="adLine">Compatibles GlucoCheck.</span><a class="btnA" href="#" style="background:var(--olive);color:#fff;height:34px;font-size:13px;justify-content:center">Découvrir</a></div>
+          <div class="adCard"><div class="adImgSm"><svg class="i"><use href="#i-img"/></svg><span>Image du produit</span></div><span class="adCat">Collation</span><b>Barres sans sucre ajouté</b><span class="adLine">Boîte de 12 barres.</span><a class="btnA" href="#" style="background:var(--olive);color:#fff;height:34px;font-size:13px;justify-content:center">Découvrir</a></div>
+        </div>
+      </section>
+
+      <p style="margin:0;font-size:12px;color:var(--muted);text-align:center">Ces informations sont générales et ne remplacent pas l'avis de votre médecin.</p>
+    </div>
+  </div>
+</div>
+</section>
+
 <!-- Barre latérale et barre supérieure communes (style B) -->
 <template id="sideB">
   <aside class="sideB">
-    <div class="logo"><svg width="24" height="34" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 2c6 8 11 14 11 20a11 11 0 0 1-22 0C1 16 6 10 12 2z" fill="#DF6630"/><path d="M5 22h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diy<span class="k">Link</span></span></div>
-    <a class="navB" data-nav="accueil" href="#accueil"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
-    <a class="navB" data-nav="rdv" href="#rdv"><svg class="i"><use href="#i-cal"/></svg>Rendez-vous</a>
-    <a class="navB" data-nav="resultats" href="#resultats"><svg class="i"><use href="#i-trend"/></svg>Résultats &amp; suivi</a>
-    <a class="navB" data-nav="notes" href="#notes"><svg class="i"><use href="#i-file"/></svg>Notes du médecin</a>
-    <a class="navB" data-nav="profil" href="#profil"><svg class="i"><use href="#i-user"/></svg>Mon profil santé</a>
-    <a class="navB" data-nav="reclamations" href="#reclamations"><svg class="i"><use href="#i-msg"/></svg>Réclamations</a>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 30" aria-hidden="true" style="margin-top:2px"><path d="M12 1c6 7.5 11 13 11 18.5A11 11 0 0 1 1 19.5C1 14 6 8.5 12 1z" fill="#DF6630"/><path d="M5 19.5h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Diy<span>Link</span></b><small>Espace patient</small></div>
+    </div>
+    <hr>
+    <nav aria-label="Menu patient">
+      <a class="navB" data-nav="accueilPatient" href="#accueilPatient"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
+      <a class="navB" data-nav="glycemiePatient" href="#glycemiePatient"><svg class="i"><use href="#i-glyc"/></svg>La glycémie</a>
+      <a class="navB" data-nav="resultats" href="#resultats"><svg class="i"><use href="#i-trend"/></svg>Résultats &amp; suivi</a>
+      <a class="navB" data-nav="notes" href="#notes"><svg class="i"><use href="#i-file"/></svg>Notes du médecin</a>
+      <a class="navB" data-nav="profil" href="#profil"><svg class="i"><use href="#i-user"/></svg>Mon profil santé</a>
+      <a class="navB" data-nav="reclamations" href="#reclamations"><svg class="i"><use href="#i-msg"/></svg>Réclamations</a>
+    </nav>
     <div class="labBox"><small>Mon laboratoire</small><b>Laboratoire Les Jasmins</b></div>
   </aside>
 </template>
@@ -767,6 +926,118 @@ select.inC{height:38px;padding:0 10px}
     </div>
   </header>
 </template>
+
+<!-- ===================== ACCUEIL PATIENT ===================== -->
+<section class="screen" id="accueilPatient"><h2>Page accueil (patient)</h2>
+<div class="frame" data-side="accueilPatient">
+  <main class="mainB">
+    <div class="pHead">
+      <div><h1 style="margin:0;font-size:28px;font-weight:800;color:var(--olive)">Bonjour Amira</h1><p style="margin:4px 0 0;color:var(--muted2);font-size:15px">Voici le point sur votre suivi glycémique.</p></div>
+      <a class="btnB pri" href="#rdv" style="display:flex;align-items:center;gap:8px"><svg class="i"><use href="#i-cal"/></svg>Prendre rendez-vous</a>
+    </div>
+
+    <div class="phRow">
+      <div class="pCard olive">
+        <div class="pCardHead"><span class="pLabel">Prochain rendez-vous</span><span class="tag p">À jeun 12 h</span></div>
+        <div class="pBig">Sam. 25 oct. · 10:30</div>
+        <div class="pMeta">HGPO (75 g) · Laboratoire 5, Box 3</div>
+        <div class="pActions"><a class="pillPale" href="#rdv">Voir le détail</a><a class="pillLine" href="#">Annuler</a></div>
+      </div>
+      <div class="pCard">
+        <div class="pCardHead"><span class="pLabel">Dernière glycémie à jeun</span><span class="tag g">Normale</span></div>
+        <div class="pBig">1,08 <small>g/L</small></div>
+        <div class="pMeta">Résultat du 18/10/2026 · Labo El Amal</div>
+        <div class="pTrend">▼ 0,03 depuis la dernière analyse</div>
+      </div>
+      <div class="pCard">
+        <div class="pCardHead"><span class="pLabel">HbA1c</span><span class="tag p">À surveiller</span></div>
+        <div class="pBig">5,9 <small>%</small></div>
+        <div class="pMeta">Résultat du 18/10/2026 · normale &lt; 5,7 %</div>
+        <div class="pTrend">Prochain contrôle conseillé : janvier 2027</div>
+      </div>
+    </div>
+
+    <div class="phRow">
+      <div class="pCard chart">
+        <div class="pCardHead"><span style="font-size:16px;font-weight:800">Évolution de la glycémie à jeun</span><span class="pLabel">3 derniers mois · g/L</span></div>
+        <svg viewBox="0 0 600 170" style="width:100%;height:auto" role="img" aria-label="Évolution de la glycémie à jeun"></svg>
+      </div>
+      <div class="pCard">
+        <div class="pCardHead"><span style="font-size:16px;font-weight:800">Dernière note du médecin</span></div>
+        <div class="person"><span class="ini ol">RT</span><div><b>Dr Rania Trabelsi</b><small>10 nov.</small></div></div>
+        <p class="noteText">Vos valeurs baissent régulièrement depuis août et sont revenues dans la plage de référence. Continuez vos efforts sur l'alimentation et prévoyez un contrôle HbA1c le mois prochain.</p>
+        <a class="linkO" href="#notes">Voir toutes les notes →</a>
+      </div>
+    </div>
+
+    <section class="hist">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 24px 0">
+        <h2 style="padding:0">Mes résultats récents</h2>
+        <a class="linkO" href="#resultats">Voir tous mes résultats →</a>
+      </div>
+      <table>
+        <thead><tr><th>Date</th><th>Analyse</th><th>Laboratoire</th><th>Valeur</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td>18/10/2026</td><td>Glycémie à jeun</td><td>Labo El Amal</td><td>1,08 g/L</td><td><span class="tag g">Normale</span></td></tr>
+          <tr><td>18/10/2026</td><td>HbA1c</td><td>Labo El Amal</td><td>5,9 %</td><td><span class="tag p">À surveiller</span></td></tr>
+          <tr><td>02/09/2026</td><td>Glycémie à jeun</td><td>Les Oliviers</td><td>1,15 g/L</td><td><span class="tag p">À surveiller</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</section>
+
+<!-- ===================== LA GLYCÉMIE (PATIENT) ===================== -->
+<section class="screen" id="glycemiePatient"><h2>Page la glycémie (patient)</h2>
+<div class="frame" data-side="glycemiePatient">
+  <main class="mainB">
+    <div class="pageH"><h1>La glycémie, c'est quoi ?</h1><p>La glycémie est le taux de sucre (glucose) dans le sang. Son niveau monte après un repas, puis l'insuline le fait redescendre. Quand ce mécanisme se dérègle, la glycémie reste trop élevée, c'est le diabète.</p></div>
+
+    <div style="display:flex;gap:20px;align-items:stretch">
+      <div class="cardB" style="flex:1">
+        <h2 style="font-size:18px">Les valeurs à connaître</h2>
+        <span style="font-size:13px;color:var(--muted2);margin-top:-10px">Glycémie à jeun, en g/L</span>
+        <div class="scaleRow">
+          <div class="scaleSeg low"><b>&lt; 0,70</b><span>Hypoglycémie</span></div>
+          <div class="scaleSeg ok"><b>0,70 – 1,10</b><span>Normale</span></div>
+          <div class="scaleSeg warn"><b>1,10 – 1,25</b><span>À surveiller</span></div>
+          <div class="scaleSeg high"><b>≥ 1,26</b><span>Diabète*</span></div>
+        </div>
+        <div class="mine"><span class="mineDot"></span>Votre dernière glycémie à jeun : <b>1,08 g/L</b> (18/10/2026), dans la zone normale.</div>
+        <p style="margin:0;font-size:12px;line-height:18px;color:var(--muted2)">* Le diagnostic de diabète est confirmé par deux mesures à jeun ≥ 1,26 g/L ou une HbA1c ≥ 6,5 %.</p>
+      </div>
+      <div class="gCardOlive" style="flex:none;width:400px">
+        <h2 style="margin:0;font-size:18px;font-weight:800">Pourquoi la surveiller ?</h2>
+        <div class="chk"><i><svg class="i"><use href="#i-check"/></svg></i>Le diabète de type 2 reste souvent silencieux pendant des années.</div>
+        <div class="chk"><i><svg class="i"><use href="#i-check"/></svg></i>Un dépistage précoce permet d'agir par l'alimentation et l'activité physique.</div>
+        <div class="chk"><i><svg class="i"><use href="#i-check"/></svg></i>Un suivi régulier limite les complications (yeux, reins, cœur, nerfs).</div>
+      </div>
+    </div>
+
+    <section style="display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0;font-size:17px;font-weight:600">Les 3 analyses du suivi</h2>
+      <div class="gTests">
+        <div class="gTest"><div class="rowHead"><strong>Glycémie à jeun</strong><span class="chip">À jeun 8 à 12 h</span></div><p style="margin:0;font-size:13px;line-height:19px;color:var(--muted2)">Mesure le taux de sucre au moment de la prise de sang. C'est l'examen de dépistage de base.</p></div>
+        <div class="gTest"><div class="rowHead"><strong>HbA1c</strong><span class="chip">Sans jeûne</span></div><p style="margin:0;font-size:13px;line-height:19px;color:var(--muted2)">Reflète la moyenne de la glycémie sur les 2 à 3 derniers mois. Normale en dessous de 5,7 %.</p></div>
+        <div class="gTest"><div class="rowHead"><strong>HGPO (75 g)</strong><span class="chip o">2 h sur place</span></div><p style="margin:0;font-size:13px;line-height:19px;color:var(--muted2)">Mesure la réponse au sucre après une boisson sucrée. Utilisée pour le diabète gestationnel, entre 24 et 28 SA.</p></div>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0;font-size:17px;font-weight:600">Produits recommandés</h2>
+      <div class="adMini">
+        <div class="adCard"><div class="adImgSm"><svg class="i"><use href="#i-img"/></svg><span>Image du produit</span><span class="adPromo">−15 %</span></div><span class="adCat">Complément alimentaire</span><b>VitaGluco+</b><span class="adLine">Chrome et cannelle, 60 gélules.</span><a class="btnB pri full" style="text-align:center" href="#">Découvrir</a></div>
+        <div class="adCard"><div class="adImgSm"><svg class="i"><use href="#i-img"/></svg><span>Image du produit</span></div><span class="adCat">Lecteur de glycémie</span><b>GlucoCheck Mini</b><span class="adLine">Résultat en 5 secondes.</span><a class="btnB pri full" style="text-align:center" href="#">Découvrir</a></div>
+        <div class="adCard"><div class="adImgSm"><svg class="i"><use href="#i-img"/></svg><span>Image du produit</span><span class="adPromo">−10 %</span></div><span class="adCat">Bandelettes</span><b>Bandelettes x50</b><span class="adLine">Compatibles GlucoCheck.</span><a class="btnB pri full" style="text-align:center" href="#">Découvrir</a></div>
+        <div class="adCard"><div class="adImgSm"><svg class="i"><use href="#i-img"/></svg><span>Image du produit</span></div><span class="adCat">Collation</span><b>Barres sans sucre ajouté</b><span class="adLine">Boîte de 12 barres.</span><a class="btnB pri full" style="text-align:center" href="#">Découvrir</a></div>
+      </div>
+    </section>
+
+    <p style="margin:0;font-size:12px;color:var(--muted2);text-align:center">Ces informations sont générales et ne remplacent pas l'avis de votre médecin.</p>
+  </main>
+</div>
+</section>
 
 <!-- ===================== RÉSULTATS & SUIVI ===================== -->
 <section class="screen" id="resultats"><h2>Page résultats</h2>
@@ -1162,13 +1433,18 @@ select.inC{height:38px;padding:0 10px}
 <!-- Barre latérale et barre supérieure communes (administration) -->
 <template id="sideD">
   <aside class="sideD">
-    <div class="logo"><svg width="26" height="32" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1c6 7.5 11 13 11 18.5A11 11 0 0 1 1 19.5C1 14 6 8.5 12 1z" fill="#DF6630"/><path d="M5 19.5h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="color:#df6630">DiyLink</span></div>
-    <a class="navD" data-adm="dash" href="#"><svg class="i"><use href="#i-grid"/></svg>Tableau de bord</a>
-    <a class="navD" data-adm="a-validation" href="#a-validation"><svg class="i"><use href="#i-shield"/></svg>Validation médecin</a>
-    <a class="navD" data-adm="a-reclamations" href="#a-reclamations"><svg class="i"><use href="#i-msg"/></svg>Réclamations</a>
-    <a class="navD" data-adm="a-patients" href="#a-patients"><svg class="i"><use href="#i-user"/></svg>Comptes patients</a>
-    <a class="navD" data-adm="a-labs" href="#a-labs"><svg class="i"><use href="#i-flask"/></svg>Laboratoires</a>
-    <div class="spaceD"><small>Espace</small><b>Administration DiyLink</b></div>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 30" aria-hidden="true" style="margin-top:2px"><path d="M12 1c6 7.5 11 13 11 18.5A11 11 0 0 1 1 19.5C1 14 6 8.5 12 1z" fill="#DF6630"/><path d="M5 19.5h4l1.6-3.5 2.3 7 1.8-3.5H19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Diy<span>Link</span></b><small>Administration DiyLink</small></div>
+    </div>
+    <hr>
+    <nav aria-label="Menu administration">
+      <a class="navD" data-adm="dash" href="#"><svg class="i"><use href="#i-grid"/></svg>Tableau de bord</a>
+      <a class="navD" data-adm="a-validation" href="#a-validation"><svg class="i"><use href="#i-shield"/></svg>Validation médecin</a>
+      <a class="navD" data-adm="a-reclamations" href="#a-reclamations"><svg class="i"><use href="#i-msg"/></svg>Réclamations</a>
+      <a class="navD" data-adm="a-patients" href="#a-patients"><svg class="i"><use href="#i-user"/></svg>Comptes patients</a>
+      <a class="navD" data-adm="a-labs" href="#a-labs"><svg class="i"><use href="#i-flask"/></svg>Laboratoires</a>
+    </nav>
   </aside>
 </template>
 <template id="topD">
@@ -1196,7 +1472,7 @@ select.inC{height:38px;padding:0 10px}
         <input class="searchD" id="valSearch" placeholder="Rechercher un médecin…" aria-label="Rechercher un médecin">
       </div>
       <table class="tblD plain" id="valTable">
-        <thead><tr><th>Médecin</th><th>E-mail</th><th>ID</th><th>N° laboratoire</th><th>Justificatif</th><th style="text-align:right">Actions</th></tr></thead>
+        <thead><tr><th>Médecin</th><th>E-mail</th><th>ID</th><th>Laboratoire</th><th>Analyseur</th><th style="text-align:right">Actions</th></tr></thead>
         <tbody></tbody>
       </table>
     </section>
@@ -1425,18 +1701,18 @@ document.querySelectorAll('.frame[data-admin]').forEach(f => {
 
 // Validation médecin
 const DOCS = [
-  ['Dr Hatem Bouzid','Hatem25.bouzid@gmail.com','M0J02','L156'],
-  ['Dr Rania Trabelsi','trabelsiRania32@gmail.com','M3B04','L53'],
-  ['Dr Salma Karoui','KarouiSalmaa@gmail.com','M1C05','L231'],
-  ['Dr Salma Karoui','KarouiSalmaa@gmail.com','M1J03','L123'],
-  ['Dr Hatem Bouzid','Hatem25.bouzid@gmail.com','M0M06','L147']
+  ['Dr Hatem Bouzid','Hatem25.bouzid@gmail.com','M0J02','Laboratoire Bizerta Santé','Cobas 6000'],
+  ['Dr Rania Trabelsi','trabelsiRania32@gmail.com','M3B04','Laboratoire Les Jasmins','Cobas 8000'],
+  ['Dr Salma Karoui','KarouiSalmaa@gmail.com','M1C05','Laboratoire Bizerta Santé','—'],
+  ['Dr Salma Karoui','KarouiSalmaa@gmail.com','M1J03','Laboratoire El Manar','Architect c4000'],
+  ['Dr Hatem Bouzid','Hatem25.bouzid@gmail.com','M0M06','Laboratoire Les Oliviers','—']
 ];
 function renderDocs(){
   const q = valSearch.value.toLowerCase();
   document.querySelectorAll('.vCount').forEach(e => e.textContent = DOCS.length);
   const rows = DOCS.filter(d => (d[0] + d[1]).toLowerCase().includes(q));
   document.querySelector('#valTable tbody').innerHTML = rows.map(d =>
-    `<tr data-id="${d[2]}"><td style="font-weight:700">${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td style="font-weight:600;font-size:11px">${d[3]}</td><td><a href="#" style="color:#a8441a;font-weight:600">Voir (PDF)</a></td><td style="text-align:right"><button class="bS2" data-act="ko">Rejeter</button> <button class="bS2 d" data-act="ok">Valider</button></td></tr>`).join('')
+    `<tr data-id="${d[2]}"><td style="font-weight:700">${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td style="font-weight:600;font-size:11px">${d[3]}</td><td>${d[4]}</td><td style="text-align:right"><button class="bS2" data-act="ko">Rejeter</button> <button class="bS2 d" data-act="ok">Valider</button></td></tr>`).join('')
     || '<tr><td colspan="6" class="empty">Aucune demande en attente.</td></tr>';
   document.querySelectorAll('#valTable button[data-act]').forEach(b => b.addEventListener('click', () => {
     const id = b.closest('tr').dataset.id, i = DOCS.findIndex(d => d[2] === id);

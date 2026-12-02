@@ -16,7 +16,7 @@ export function SideA({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: (
       <div className={`sidebarBackdrop ${mobileOpen ? 'is-open' : ''}`} onClick={onClose} />
       <aside className={`sideA ${mobileOpen ? 'is-open' : ''}`}>
         <Logo />
-        <span className="welcome">{user ? t('welcome') : t('welcome')}</span>
+        <span className="welcome">{user?.role === 'patient' ? t('patientSpace') : t('welcome')}</span>
         <hr />
         <nav aria-label="Menu">
           {!user && (
@@ -28,6 +28,10 @@ export function SideA({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: (
           <Link className={`navA ${pathname === '/' ? 'on' : ''}`} href="/" onClick={onClose}>
             <Icon name="home" />
             {t('home')}
+          </Link>
+          <Link className={`navA ${pathname === '/glycemie' ? 'on' : ''}`} href="/glycemie" onClick={onClose}>
+            <Icon name="glyc" />
+            {t('glycemia')}
           </Link>
           <Link
             className={`navA ${pathname === '/appointment' ? 'on' : ''}`}

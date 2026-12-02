@@ -68,7 +68,7 @@ export default function AdminValidationPage() {
         email: typeof d.userId === 'object' ? d.userId.email : '',
         id: d._id,
         laboratoire: typeof d.labId === 'object' ? (d.labId as Lab).name : '',
-        matricule: d.licenceNumber,
+        analyseur: d.analyserName ?? '',
         statut: d.validationStatus,
       })),
     );
@@ -134,7 +134,7 @@ export default function AdminValidationPage() {
                 <th>{t('colEmail')}</th>
                 <th>{t('colId')}</th>
                 <th>{t('colLabNumber')}</th>
-                <th>{t('colJustification')}</th>
+                <th>{t('colAnalyser')}</th>
                 <th style={{ textAlign: 'right' }}>{t('colActions')}</th>
               </tr>
             </thead>
@@ -149,16 +149,8 @@ export default function AdminValidationPage() {
                     </td>
                     <td>{email}</td>
                     <td>{d._id.slice(-6).toUpperCase()}</td>
-                    <td style={{ fontWeight: 600, fontSize: 11 }}>{typeof lab === 'object' ? lab.name : d.licenceNumber}</td>
-                    <td>
-                      {d.justificationFileUrl ? (
-                        <a href={d.justificationFileUrl} target="_blank" rel="noreferrer" style={{ color: '#a8441a', fontWeight: 600 }}>
-                          {t('viewPdf')}
-                        </a>
-                      ) : (
-                        '—'
-                      )}
-                    </td>
+                    <td style={{ fontWeight: 600, fontSize: 11 }}>{typeof lab === 'object' ? lab.name : '—'}</td>
+                    <td>{d.analyserName ?? '—'}</td>
                     <td style={{ textAlign: 'right' }}>
                       {d.validationStatus === 'pending' ? (
                         <>

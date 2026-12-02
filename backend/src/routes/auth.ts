@@ -64,13 +64,11 @@ router.post(
     if (existing) {
       throw conflict('Un compte existe déjà avec cette adresse e-mail.');
     }
-    const lab = await Lab.findById(data.labId);
-    if (!lab) {
-      throw badRequest('Laboratoire introuvable.');
-    }
     const passwordHash = await bcrypt.hash(data.password, 10);
 
     if (data.role === 'patient') {
+      // Le patient ne choisit pas de laboratoire à l'inscription : il est rattaché à son
+      // premier laboratoire lors de sa première demande de rendez-vous.
       const user = await User.create({
         email: data.email,
         passwordHash,
@@ -84,16 +82,20 @@ router.post(
         patientCode,
         firstName: data.firstName,
         lastName: data.lastName,
-        labId: lab.id,
       });
       setAuthCookie(res, user.id, 'patient');
       res.status(201).json(await serializeMe(user.id));
       return;
     }
 
-    // Médecin biologiste : compte créé en attente de validation admin.
-    if (!data.licenceNumber) {
-      throw badRequest('Le numéro de laboratoire / matricule est requis.');
+    // Médecin biologiste : compte créé en attente de validation admin. Le médecin déclare
+    // directement son laboratoire (plus de justificatif/numéro de licence à l'inscription).
+    if (!data.labId) {
+      throw badRequest('Le laboratoire est requis.');
+    }
+    const lab = await Lab.findById(data.labId);
+    if (!lab) {
+      throw badRequest('Laboratoire introuvable.');
     }
     const user = await User.create({
       email: data.email,
@@ -107,8 +109,7 @@ router.post(
       firstName: data.firstName,
       lastName: data.lastName,
       labId: lab.id,
-      licenceNumber: data.licenceNumber,
-      justificationFileUrl: data.justificationFileUrl,
+      analyserName: data.analyserName,
       validationStatus: 'pending',
     });
     setAuthCookie(res, user.id, 'medecin');

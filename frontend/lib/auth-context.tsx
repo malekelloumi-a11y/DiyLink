@@ -19,9 +19,8 @@ export interface RegisterPayload {
   password: string;
   firstName: string;
   lastName: string;
-  labId: string;
-  licenceNumber?: string;
-  justificationFileUrl?: string;
+  labId?: string;
+  analyserName?: string;
   locale?: string;
 }
 
