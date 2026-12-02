@@ -10,3 +10,4 @@ export * from './Message';
 export * from './Complaint';
 export * from './Notification';
 export * from './Counter';
+export * from './Product';

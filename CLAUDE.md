@@ -27,7 +27,8 @@ Toute UI doit respecter **fidèlement** ses couleurs, typographies et mises en p
   - **Style C** — sidebar foncée, espace médecin biologiste : Demandes de RDV, Saisie des
     résultats, Notes aux patients, Liste des patients.
   - **Style D** — sidebar admin : Validation médecin, Réclamations, Comptes patients,
-    Laboratoires.
+    Laboratoires, **Produits** (catalogue de compléments/dispositifs vendus via les labos
+    partenaires — hors maquette figée, ajouté par validation explicite le 2026-11-30).
 - En cas de doute sur une couleur/espacement/texte, relire le fichier HTML avant de deviner.
 
 ## Stack
@@ -67,7 +68,8 @@ créneaux, status pending/confirmed/refused/postponed/cancelled, ordonnance) · 
 (valeur, unité, plage, status draft/published, interprétation, commentaire **confidentiel**) ·
 `Note` (médecin → patient) · `Message` (fil patient ↔ médecin) · `Complaint` (numéro `R-xxxx`,
 priorité, status open/prog/done) · `Notification` · `Counter` (séquences patientCode / numéro
-réclamation).
+réclamation) · `Product` (catalogue admin : nom, SKU, catégorie, marque, prix, stock, seuil
+d'alerte, labIds, images, status draft/published).
 
 ## Routes API (prefix `/api`)
 
@@ -79,7 +81,8 @@ réclamation).
   demandes de RDV, liste des patients, saisie/publication des résultats, notes aux patients,
   messagerie.
 - **Admin** : validation/rejet des médecins, suspension/réactivation des comptes patients,
-  traitement des réclamations, gestion des laboratoires, tableau de bord.
+  traitement des réclamations, gestion des laboratoires, gestion du catalogue produits (CRUD),
+  tableau de bord.
 
 ## Règles métier non négociables
 

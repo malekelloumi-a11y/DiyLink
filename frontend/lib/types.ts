@@ -8,6 +8,7 @@ export type ResultInterpretation = 'in_range' | 'above_range' | 'below_range';
 export type ComplaintPriority = 'hi' | 'mid' | 'lo';
 export type ComplaintStatus = 'open' | 'prog' | 'done';
 export type NoteSubject = 'glycemie' | 'hba1c' | 'alimentation' | 'rappel';
+export type ProductStatus = 'draft' | 'published';
 
 export interface Lab {
   _id: string;
@@ -136,6 +137,22 @@ export interface Complaint {
   status: ComplaintStatus;
   adminResponse?: string;
   resolvedAt?: string;
+  createdAt: string;
+}
+
+export interface Product {
+  _id: string;
+  name: string;
+  sku: string;
+  category: string;
+  brand?: string;
+  price: number;
+  stock: number;
+  stockAlertThreshold: number;
+  description?: string;
+  labIds: (Lab | string)[];
+  images: string[];
+  status: ProductStatus;
   createdAt: string;
 }
 

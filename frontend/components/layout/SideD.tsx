@@ -10,6 +10,7 @@ const LINKS: { href: string; icon: string; key: string }[] = [
   { href: '/a/complaints', icon: 'msg', key: 'adminComplaints' },
   { href: '/a/patients', icon: 'user', key: 'adminPatients' },
   { href: '/a/labs', icon: 'flask', key: 'adminLabs' },
+  { href: '/a/products', icon: 'box', key: 'adminProducts' },
 ];
 
 export function SideD({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => void }) {

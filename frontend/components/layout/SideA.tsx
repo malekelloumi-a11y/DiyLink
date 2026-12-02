@@ -37,6 +37,26 @@ export function SideA({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: (
             <Icon name="cal" />
             {t('appointment')}
           </Link>
+          {user?.role === 'patient' && (
+            <>
+              <Link className={`navA ${pathname === '/results' ? 'on' : ''}`} href="/results" onClick={onClose}>
+                <Icon name="trend" />
+                {t('results')}
+              </Link>
+              <Link className={`navA ${pathname === '/notes' ? 'on' : ''}`} href="/notes" onClick={onClose}>
+                <Icon name="file" />
+                {t('notes')}
+              </Link>
+              <Link className={`navA ${pathname === '/profile' ? 'on' : ''}`} href="/profile" onClick={onClose}>
+                <Icon name="user" />
+                {t('profile')}
+              </Link>
+              <Link className={`navA ${pathname === '/complaints' ? 'on' : ''}`} href="/complaints" onClick={onClose}>
+                <Icon name="msg" />
+                {t('complaints')}
+              </Link>
+            </>
+          )}
         </nav>
       </aside>
     </>

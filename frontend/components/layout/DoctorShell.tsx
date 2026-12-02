@@ -12,6 +12,7 @@ import type { DoctorProfile, Lab } from '@/lib/types';
 
 function PendingNotice({ status }: { status: 'pending' | 'rejected' }) {
   const t = useTranslations('auth');
+  const tc = useTranslations('common');
   const { logout } = useAuth();
 
   return (
@@ -31,7 +32,7 @@ function PendingNotice({ status }: { status: 'pending' | 'rejected' }) {
         {status === 'pending' ? t('pendingDoctorNotice') : t('rejectedNotice')}
       </p>
       <button type="button" className="btnB" onClick={() => logout()}>
-        {t('loginCta')}
+        {tc('logout')}
       </button>
     </div>
   );

@@ -27,9 +27,7 @@ export default function AdminValidationPage() {
     api.get<DoctorProfile[]>('/admin/doctors', { status: tab, search }).then(setDoctors).catch(() => {});
   }
 
-  useEffect(refresh, [tab, search]);
-
-  useEffect(() => {
+  function refreshCounts() {
     Promise.all([
       api.get<DoctorProfile[]>('/admin/doctors', { status: 'pending' }),
       api.get<DoctorProfile[]>('/admin/doctors', { status: 'validated' }),
@@ -41,19 +39,25 @@ export default function AdminValidationPage() {
         rejected: rejected.length,
       });
     }).catch(() => {});
-  }, [tab]);
+  }
+
+  useEffect(refresh, [tab, search]);
+  useEffect(refreshCounts, []);
 
   async function validate(id: string) {
     await api.patch(`/admin/doctors/${id}/validate`);
     refresh();
+    refreshCounts();
   }
   async function reject(id: string) {
     await api.patch(`/admin/doctors/${id}/reject`);
     refresh();
+    refreshCounts();
   }
   async function validateAll() {
     await Promise.all(doctors.map((d) => api.patch(`/admin/doctors/${d._id}/validate`)));
     refresh();
+    refreshCounts();
   }
 
   function handleExport() {

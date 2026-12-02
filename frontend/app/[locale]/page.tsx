@@ -50,7 +50,53 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="map" role="img" aria-label={t('labsTitle')} />
+          <div className="map" role="img" aria-label={t('labsTitle')}>
+            <svg viewBox="0 0 440 262" width={440} height={262}>
+              <rect width={440} height={262} fill="#f1f3f4" />
+              <path d="M0 0h120v60H0z" fill="#cde8c4" />
+              <path d="M0 212c40-14 90-6 148 50H0z" fill="#aadaff" />
+              <path d="M290 262c10-60 70-90 150-80v80z" fill="#cde8c4" />
+              <rect x={252} y={100} width={70} height={52} rx={3} fill="#cde8c4" />
+              <g fill="#e1e3e6">
+                <rect x={14} y={68} width={88} height={40} />
+                <rect x={150} y={16} width={72} height={48} />
+                <rect x={246} y={16} width={80} height={48} />
+                <rect x={352} y={18} width={74} height={46} />
+                <rect x={18} y={98} width={96} height={60} />
+                <rect x={150} y={98} width={72} height={60} />
+                <rect x={352} y={98} width={74} height={60} />
+                <rect x={150} y={190} width={110} height={56} />
+              </g>
+              <g stroke="#fff" strokeWidth={10}>
+                <path d="M0 84h440M0 176h440M134 0v262M236 0v262M340 0v262" />
+              </g>
+              <path d="M-10 240C80 200 200 170 450 122" fill="none" stroke="#f6cf65" strokeWidth={16} />
+              <path d="M-10 240C80 200 200 170 450 122" fill="none" stroke="#fbe29a" strokeWidth={10} />
+              <text x={20} y={76} fontSize={9} fill="#70757a" fontFamily="Inter">Rue des Oliviers</text>
+              <text x={372} y={112} fontSize={9} fill="#70757a" fontFamily="Inter" transform="rotate(-5 372 112)">Av. de la Gare</text>
+              <text x={268} y={125} fontSize={9} fill="#4f8a44" fontFamily="Inter">Parc central</text>
+              <g fontFamily="Inter" fontSize={11} fontWeight={700} fill="#c5221f" stroke="#fff" strokeWidth={3} paintOrder="stroke">
+                <text x={200} y={80}>Labo El Amal</text>
+                <text x={314} y={157}>Les Oliviers</text>
+                <text x={90} y={157}>BioAnalyse Centre</text>
+                <text x={330} y={45}>Ennour</text>
+              </g>
+              <g fill="#ea4335" stroke="#a52714" strokeWidth={1}>
+                <path d="M184 66c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z" />
+                <path d="M298 142c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z" />
+                <path d="M74 142c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z" />
+                <path d="M392 48c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z" />
+              </g>
+              <g fill="#7b1e14">
+                <circle cx={184} cy={75} r={3} />
+                <circle cx={298} cy={151} r={3} />
+                <circle cx={74} cy={151} r={3} />
+                <circle cx={392} cy={57} r={3} />
+              </g>
+              <circle cx={240} cy={227} r={14} fill="#4285f4" opacity={0.2} />
+              <circle cx={240} cy={227} r={6} fill="#4285f4" stroke="#fff" strokeWidth={2} />
+            </svg>
+          </div>
         </section>
 
         <div className="stats">

@@ -7,8 +7,10 @@ import { PatientProfile } from '../models/PatientProfile';
 import { User } from '../models/User';
 import { Lab } from '../models/Lab';
 import { Complaint } from '../models/Complaint';
+import { Product } from '../models/Product';
 import { notFound } from '../utils/httpError';
 import { createLabSchema, updateLabSchema } from '../schemas/lab';
+import { createProductSchema, updateProductSchema } from '../schemas/product';
 
 const router: Router = Router();
 
@@ -152,6 +154,58 @@ router.patch(
     const lab = await Lab.findByIdAndUpdate(req.params.id, req.body, { new: true });
     if (!lab) throw notFound('Laboratoire introuvable.');
     res.json(lab);
+  }),
+);
+
+// ---------- Produits ----------
+
+// GET /api/admin/products?search=&status=
+router.get(
+  '/products',
+  asyncHandler(async (req, res) => {
+    const search = typeof req.query.search === 'string' ? req.query.search : '';
+    const status = typeof req.query.status === 'string' ? req.query.status : '';
+    const filter: Record<string, unknown> = {};
+    if (status) filter.status = status;
+    if (search) {
+      filter.$or = [
+        { name: { $regex: search, $options: 'i' } },
+        { sku: { $regex: search, $options: 'i' } },
+      ];
+    }
+    const products = await Product.find(filter).populate('labIds').sort({ createdAt: -1 });
+    res.json(products);
+  }),
+);
+
+// POST /api/admin/products
+router.post(
+  '/products',
+  validateBody(createProductSchema),
+  asyncHandler(async (req, res) => {
+    const product = await Product.create(req.body);
+    res.status(201).json(product);
+  }),
+);
+
+// PATCH /api/admin/products/:id
+router.patch(
+  '/products/:id',
+  validateBody(updateProductSchema),
+  asyncHandler(async (req, res) => {
+    const product = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!product) throw notFound('Produit introuvable.');
+    res.json(product);
+  }),
+);
+
+// DELETE /api/admin/products/:id
+router.delete(
+  '/products/:id',
+  asyncHandler(async (req, res) => {
+    const product = await Product.findByIdAndDelete(req.params.id);
+    if (!product) throw notFound('Produit introuvable.');
+    res.status(204).end();
   }),
 );
 
